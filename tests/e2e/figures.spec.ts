@@ -4,7 +4,7 @@ import { expect, test, type Page } from '@playwright/test';
 const load = (name: string) => JSON.parse(readFileSync(`src/content/${name}.json`, 'utf8'));
 const roles = load('experience'), older = load('older-papers').map((p: { id: string }) => p.id);
 // degrees without years stay off the timeline
-const bars = roles.length + load('education').filter((d: { start?: number; end?: number }) => d.start && d.end).length;
+const bars = roles.length + load('education').filter((d: { start?: string; end?: string }) => d.start && d.end).length;
 const items = bars + load('publications').length + older.length + load('patents').length;
 
 /** figures load their script when they come near the screen */

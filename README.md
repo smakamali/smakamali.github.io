@@ -11,8 +11,9 @@ Edit the file on GitHub and commit to `main`. The site is checked and published 
 | Name, introduction, current role, profile links, CV link | `profile.json` |
 | Publications | `publications.json` |
 | Patents | `patents.json`, with the PDF in `public/wp-content/uploads/<year>/<month>/` |
-| Roles | `experience.json`; use `"end": null` for a current role |
-| Degrees | `education.json` |
+| Roles | `experience.json`; use `"end": null` for a current role. Roles with the same `company` share a timeline row; set `"row"` to put a role on a row with another name |
+| Score cards | `stats.json`: change `publications`, `citations`, `hIndex` and `asOf` by hand from Google Scholar. The rest counts itself: projects from GitHub each day, patents from `patents.json`, years from `experience.json` (roles with `"academic": true` don't count) |
+| Degrees | `education.json`; `start` and `end` place it on the timeline, such as `"2013-04"` |
 | Projects | `projects.json`; `"wide": true` makes a half-width card |
 | Papers shown only on the career timeline | `older-papers.json` |
 

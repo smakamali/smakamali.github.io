@@ -36,7 +36,7 @@ describe('career timeline', () => {
   const role = (id: string, company: string, start: string, end: string | null) => ({ id, company, start, end, role: id, dates: 'd' });
   const data = {
     experience: [role('tiger', 'Tiger', '2026-04', null), role('hc', 'Health Canada', '2024-05', '2026-04'), role('gh', 'GradHub.ai', '2024-01', '2026-12')],
-    education: [{ id: 'msc', degree: 'M.Sc.', school: 'uO', start: 2011, end: 2013 }, { id: 'bsc', degree: 'B.Sc.', school: 'S' }],
+    education: [{ id: 'msc', degree: 'M.Sc.', school: 'uO', start: '2011-01', end: '2013-04' }, { id: 'bsc', degree: 'B.Sc.', school: 'S' }],
     publications: [{ id: 'p1', title: 'P <1>', venue: 'V', year: 2024, sort: 202401 }],
     olderPapers: [{ id: 'o1', title: 'Old', venue: 'W 2012', at: 2012.5, url: 'https://example.org/a' }],
     patents: [{ id: 't1', title: 'T', detail: 'US 1', date: '2025-01-01' }],
@@ -46,10 +46,16 @@ describe('career timeline', () => {
     expect(toYear('2026-04', true)).toBeCloseTo(2026.333, 3);
     expect(toYear('2024-05', false)).toBeCloseTo(2024.333, 3);
   });
+  it('puts roles that name the same row on one row, and keeps each employer in the detail', () => {
+    const roles = [{ ...role('ra', 'Center, Uni', '2011-01', '2013-12'), row: 'Uni' }, role('phd-role', 'Uni', '2019-09', '2025-09')];
+    const u = buildTimeline({ ...data, experience: roles }, now);
+    expect(u.lanes.filter((l) => !l.study).map((l) => [l.name, l.bars.map((b) => b.key)])).toEqual([['Uni', ['ra', 'phd-role']]]);
+    expect(u.items.ra.detail).toMatch(/^Center, Uni, /);
+  });
   it('orders lanes by first start and leaves out degrees without years', () => {
     const t = buildTimeline(data, now);
     expect(t.lanes.map((l) => l.name)).toEqual(['Education', 'GradHub.ai', 'Health Canada', 'Tiger']);
-    expect(t.lanes[0].bars.map((b) => b.key)).toEqual(['msc']);
+    expect(t.lanes[0].bars).toEqual([{ key: 'msc', from: 2011, to: 2013.333 }]);
     expect([t.from, t.to]).toEqual([2011, 2027]);
   });
   it('grows the axis by itself in a new year', () => {

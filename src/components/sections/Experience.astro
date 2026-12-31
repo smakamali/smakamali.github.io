@@ -16,7 +16,7 @@ const json = JSON.stringify(timeline).replace(/</g, '\\u003c');
 ---
 <Section id="experience" title="Experience" sql="SELECT role, company FROM experience ORDER BY start_date DESC;">
   <figure class="fig tl" data-figure="timeline" data-first={first}>
-    <div id="tl" style={`--years:${timeline.to - timeline.from}`} role="group" aria-label="Career timeline. Select a role, paper or patent to see what it is." set:html={drawTimeline(timeline, first, 894)} />
+    <div id="tl" style={`--years:${timeline.to - timeline.from}`} role="group" aria-label="Career timeline. Select a role, paper or patent to see what it is." set:html={drawTimeline(timeline, first, 876)} />
     <p class="say" id="ts" aria-live="polite" set:html={drawDetail(timeline.items[first])} />
     <script is:inline type="application/json" id="timeline-data" set:html={json} />
   </figure>

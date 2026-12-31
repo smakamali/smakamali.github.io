@@ -29,14 +29,20 @@ export const collections = {
   }),
   experience: defineCollection({
     loader: from('experience'),
-    schema: z.object({ role: z.string(), company: z.string(), start: month, end: month.nullable(), dates: z.string(), bullets: z.array(z.string()) }),
+    schema: z.object({
+      role: z.string(), company: z.string(), start: month, end: month.nullable(), dates: z.string(), bullets: z.array(z.string()),
+      /** name of the timeline row when it differs from `company` */
+      row: z.string().optional(),
+      /** true leaves the role out of the years in industry */
+      academic: z.boolean().optional(),
+    }),
   }),
   education: defineCollection({
     loader: from('education'),
     schema: z.object({
       degree: z.string(), school: z.string(), line: z.string(), items: z.array(z.string()), courses: z.array(z.string()),
-      /** first and last year; leave both out to keep the degree off the timeline */
-      start: z.number().int().optional(), end: z.number().int().optional(),
+      /** first and last month; leave both out to keep the degree off the timeline */
+      start: month.optional(), end: month.optional(),
     }),
   }),
   projects: defineCollection({

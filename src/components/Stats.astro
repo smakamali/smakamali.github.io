@@ -1,0 +1,28 @@
+---
+/** Score cards. src/scripts/stats.ts counts the numbers up; screen readers and browsers without scripts get the final ones. */
+import { getCollection } from 'astro:content';
+import profile from '../content/profile.json';
+import saved from '../content/stats.json';
+import { industryYears } from '../lib/stats';
+
+const url = (label: string, fallback: string) => profile.links.find((l) => l.label === label)?.url ?? fallback;
+const scholar = url('Google Scholar', '#publications');
+const patents = await getCollection('patents');
+const granted = patents.filter((p) => p.data.status === 'Granted').length;
+const years = Math.floor(industryYears((await getCollection('experience')).map((r) => r.data), new Date()));
+const cards = [
+  { n: saved.publications, name: 'Publications', href: scholar },
+  { n: saved.citations, name: 'Citations', href: scholar },
+  { n: saved.hIndex, name: 'h-index', href: scholar },
+  { n: patents.length, name: 'Patents', more: `${granted} granted, ${patents.length - granted} pending`, href: '#patents' },
+  { n: years, plus: '+', name: 'Years in industry', href: '#experience' },
+  { n: saved.repositories, name: 'Open source projects', href: url('GitHub', '#projects') },
+];
+const asOf = new Date(saved.asOf).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
+---
+<ul class="stats">
+  {cards.map(({ n, plus = '', name, more, href }) => (
+    <li><a href={href}><span class="sr-only">{n}{plus} </span><b aria-hidden="true"><span data-count={n}>{n}</span>{plus}</b>{name}{more && <small>{more}</small>}</a></li>
+  ))}
+</ul>
+<p class="note">Publications, citations and h-index are from Google Scholar as of {asOf}.</p>
