@@ -44,8 +44,6 @@ deck.addEventListener('scroll', () => {
 previous.addEventListener('click', () => go(current - 1));
 next.addEventListener('click', () => go(current + 1));
 dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
-// the visible edge of a neighbour works like an arrow
-slides.forEach((s, i) => s.addEventListener('click', () => { if (i !== current) go(i); }));
 
 const size = new ResizeObserver(fit);
 slides.forEach((s) => size.observe(s));

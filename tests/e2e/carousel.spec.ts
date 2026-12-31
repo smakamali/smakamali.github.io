@@ -40,14 +40,16 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
   });
 }
 
-test('the edge of the next card shows, and pressing it brings that card in', async ({ page }) => {
-  await open(page);
-  const deck = (await page.locator('#deck').boundingBox())!;
-  const second = (await page.locator('#deck > *').nth(1).boundingBox())!;
-  expect(deck.x + deck.width - second.x).toBeGreaterThan(15);
-  await page.locator('#deck > *').nth(1).click({ position: { x: 8, y: 60 } });
-  await expect.poll(() => shown(page)).toBe(`${titles[1]}, fits`);
-});
+for (const width of [360, 1280]) {
+  test(`one card at a time fills the full width of the section at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await open(page);
+    const deck = (await page.locator('#deck').boundingBox())!, heading = (await page.locator('#research .sql').boundingBox())!;
+    expect(deck.width).toBeCloseTo(heading.width, 0);
+    for (const card of await page.locator('#deck > *').all()) expect((await card.boundingBox())!.width).toBeCloseTo(deck.width, 0);
+    expect((await page.locator('#deck > *').nth(1).boundingBox())!.x).toBeGreaterThanOrEqual(deck.x + deck.width);
+  });
+}
 
 test('moving to a control on another card with the keyboard shows that card', async ({ page }) => {
   await open(page);

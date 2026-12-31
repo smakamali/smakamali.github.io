@@ -586,14 +586,11 @@
     transition: height 0.3s;
   }
   .slide {
-    flex: 0 0 calc(100% - 56px);
+    flex: 0 0 100%;
     scroll-snap-align: start;
     padding: 28px;
     border: 1px solid var(--edge);
     border-radius: 14px;
-  }
-  .slide:last-child {
-    flex-basis: 100%;
   }
   .slide .th {
     gap: 32px;
@@ -1485,7 +1482,6 @@
       padding-block: 48px;
     }
     .slide {
-      flex-basis: calc(100% - 24px);
       padding: 16px 12px;
     }
     .deck {
