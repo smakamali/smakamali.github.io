@@ -52,6 +52,22 @@
     ]
   },
   {
+    "id": "phd-research-scientist",
+    "role": "Ph.D. Research Scientist",
+    "company": "University of Ottawa",
+    "start": "2019-09",
+    "end": "2025-09",
+    "dates": "Sep 2019 – Sep 2025",
+    "bullets": [
+      "Explored opportunities for applying AI in data systems",
+      "Evaluated new advancements in the AI world including in the areas of GenAI and LLMs.",
+      "Developed research plans including formalizing research questions, experiment methodologies, and evaluation methods",
+      "Led a team of graduate research assistants under the supervision of Prof. Verena Kantere",
+      "Led preparation of publication manuscripts and their submissions to peer-reviewed conferences and journals",
+      "Held talks and workshops at various conferences"
+    ]
+  },
+  {
     "id": "ibm-research-lead",
     "role": "Machine Learning Research Lead (Database Systems)",
     "company": "IBM",
@@ -95,6 +111,20 @@
       "Collaborated on database performance management initiatives integrating **machine learning** techniques",
       "Developed Business Intelligence via **IBM Cognos Analytics** and **IBM Watson Analytics**",
       "Implemented **DataStage ETL** pipelines for preparing training datasets from multi-source enterprise data."
+    ]
+  },
+  {
+    "id": "msc-assistant",
+    "role": "Teaching/Research Assistant",
+    "company": "IBM Center for Business Analytics and Performance, University of Ottawa",
+    "row": "University of Ottawa",
+    "start": "2011-01",
+    "end": "2013-12",
+    "dates": "Jan 2011 – Dec 2013",
+    "bullets": [
+      "Designed and implemented a framework for collaborative performance measurement in SOA-based virtual organizations, using IBM Business Monitor and Cognos BI products.",
+      "Research and feasibility study for ESB federation using open source SOA platforms",
+      "Teaching Assistant (Sep 2011 – Apr 2013): Business Decision Models, Operations Management"
     ]
   }
 ]

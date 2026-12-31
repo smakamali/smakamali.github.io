@@ -11,7 +11,7 @@ Edit the file on GitHub and commit to `main`. The site is checked and published 
 | Name, introduction, current role, profile links, CV link | `profile.json` |
 | Publications | `publications.json` |
 | Patents | `patents.json`, with the PDF in `public/wp-content/uploads/<year>/<month>/` |
-| Roles | `experience.json`; use `"end": null` for a current role |
+| Roles | `experience.json`; use `"end": null` for a current role. Roles with the same `company` share a timeline row; set `"row"` to put a role on a row with another name |
 | Degrees | `education.json` |
 | Projects | `projects.json`; `"wide": true` makes a half-width card |
 | Papers shown only on the career timeline | `older-papers.json` |

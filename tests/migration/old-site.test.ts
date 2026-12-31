@@ -26,7 +26,7 @@ const section = (from: string, to: string) =>
 const textOf = (...names: string[]) => flat(names.map((n) => JSON.stringify(load(n)).replace(/\\"/g, '"')).join(' '));
 
 describe('content files', () => {
-  it.each([['publications', 8], ['patents', 4], ['experience', 6], ['education', 3], ['projects', 7], ['older-papers', 5], ['posts', 3]])(
+  it.each([['publications', 8], ['patents', 4], ['experience', 8], ['education', 3], ['projects', 7], ['older-papers', 5], ['posts', 3]])(
     '%s holds %i entries with unique ids', (name, n) => {
       const items = load(name as string);
       expect(items).toHaveLength(n as number);

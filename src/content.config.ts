@@ -29,7 +29,11 @@ export const collections = {
   }),
   experience: defineCollection({
     loader: from('experience'),
-    schema: z.object({ role: z.string(), company: z.string(), start: month, end: month.nullable(), dates: z.string(), bullets: z.array(z.string()) }),
+    schema: z.object({
+      role: z.string(), company: z.string(), start: month, end: month.nullable(), dates: z.string(), bullets: z.array(z.string()),
+      /** name of the timeline row when it differs from `company` */
+      row: z.string().optional(),
+    }),
   }),
   education: defineCollection({
     loader: from('education'),

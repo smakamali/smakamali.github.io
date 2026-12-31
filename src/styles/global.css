@@ -706,7 +706,7 @@
   /* career timeline: one lane per employer, then papers and patents on the same axis */
   .lane {
     display: grid;
-    grid-template-columns: 142px minmax(0, 1fr);
+    grid-template-columns: 160px minmax(0, 1fr);
     align-items: center;
     font-size: 15px;
   }
@@ -782,7 +782,7 @@
   .axis {
     height: 24px;
     position: relative;
-    margin-left: 142px;
+    margin-left: 160px;
     font:
       13px/24px "JetBrains Mono Variable",
       monospace;

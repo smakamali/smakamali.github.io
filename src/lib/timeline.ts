@@ -1,6 +1,6 @@
 import { esc, plain } from './text';
 
-type Role = { id: string; role: string; company: string; start: string; end: string | null; dates: string };
+type Role = { id: string; role: string; company: string; row?: string; start: string; end: string | null; dates: string };
 type Degree = { id: string; degree: string; school: string; start?: number; end?: number };
 type Paper = { id: string; title: string; venue: string; year: number; sort: number };
 type OlderPaper = { id: string; title: string; venue: string; at: number; url: string };
@@ -41,7 +41,7 @@ export function buildTimeline(c: Content, now: Date): Timeline {
     items[d.id] = { title: plain(d.degree), detail: plain(d.school), href: '#education', cta: 'Go to Education' };
   }
   for (const r of c.experience) {
-    add(r.company, false, { key: r.id, from: toYear(r.start, false), to: r.end ? toYear(r.end, true) : today });
+    add(r.row ?? r.company, false, { key: r.id, from: toYear(r.start, false), to: r.end ? toYear(r.end, true) : today });
     items[r.id] = { title: plain(r.role), detail: `${r.company}, ${r.dates}`, href: `#${r.id}`, cta: 'Read about this role' };
   }
   const papers: Mark[] = [];

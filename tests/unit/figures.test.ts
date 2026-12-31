@@ -46,6 +46,12 @@ describe('career timeline', () => {
     expect(toYear('2026-04', true)).toBeCloseTo(2026.333, 3);
     expect(toYear('2024-05', false)).toBeCloseTo(2024.333, 3);
   });
+  it('puts roles that name the same row on one row, and keeps each employer in the detail', () => {
+    const roles = [{ ...role('ra', 'Center, Uni', '2011-01', '2013-12'), row: 'Uni' }, role('phd-role', 'Uni', '2019-09', '2025-09')];
+    const u = buildTimeline({ ...data, experience: roles }, now);
+    expect(u.lanes.filter((l) => !l.study).map((l) => [l.name, l.bars.map((b) => b.key)])).toEqual([['Uni', ['ra', 'phd-role']]]);
+    expect(u.items.ra.detail).toMatch(/^Center, Uni, /);
+  });
   it('orders lanes by first start and leaves out degrees without years', () => {
     const t = buildTimeline(data, now);
     expect(t.lanes.map((l) => l.name)).toEqual(['Education', 'GradHub.ai', 'Health Canada', 'Tiger']);
