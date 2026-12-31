@@ -10,6 +10,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "posts": "node scripts/fetch-posts.mjs",
+    "projects": "node scripts/fetch-projects.mjs",
     "check": "astro check",
     "test": "vitest run tests/unit",
     "test:migration": "vitest run tests/migration",

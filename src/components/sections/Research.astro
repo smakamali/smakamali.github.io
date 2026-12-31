@@ -3,6 +3,7 @@ import { SAY, drawModel } from '../../lib/architecture';
 import { START, drawGraph, drawMatrix, sqlFor } from '../../lib/joingraph';
 import { CAPTION, PLANS, drawPlans, explain } from '../../lib/roq';
 import Section from '../Section.astro';
+import Stats from '../Stats.astro';
 
 const plans = drawPlans(PLANS, 'cons', 1, 600);
 const on = new Set(START);
@@ -22,6 +23,7 @@ const structure = [
 const steps = ['Embed the tables', 'Augment the plan', 'Convolve the tree', 'Estimate time and risk'];
 ---
 <Section id="research" title="Research" sql="SELECT theme, figure FROM research;">
+  <Stats />
   <div class="th">
     <div>
       <h3>Robust query optimization</h3>

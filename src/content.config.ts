@@ -33,6 +33,8 @@ export const collections = {
       role: z.string(), company: z.string(), start: month, end: month.nullable(), dates: z.string(), bullets: z.array(z.string()),
       /** name of the timeline row when it differs from `company` */
       row: z.string().optional(),
+      /** true leaves the role out of the years in industry */
+      academic: z.boolean().optional(),
     }),
   }),
   education: defineCollection({

@@ -1,5 +1,6 @@
 import { $, all, reveal } from './dom';
 import { glide } from './glide';
+import './stats';
 
 const root = document.documentElement;
 

@@ -335,6 +335,49 @@
     font-weight: 600;
     margin: 0 0 10px;
   }
+  /* score cards */
+  .stats {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .stats a {
+    display: block;
+    height: 100%;
+    padding: 16px 16px 14px;
+    border: 1px solid var(--edge);
+    border-radius: 10px;
+    background: linear-gradient(150deg, var(--sheen), transparent 60%), var(--pan);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 15px;
+    line-height: 1.35;
+    transition: border-color 0.15s;
+  }
+  .stats a:hover {
+    border-color: var(--acc);
+  }
+  .stats b {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 36px;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    color: var(--acc);
+  }
+  .stats small {
+    display: block;
+    font-size: 13px;
+    color: var(--mut);
+  }
+  .stats + .note {
+    margin: 12px 0 48px;
+  }
   .th {
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
@@ -1143,6 +1186,9 @@
     color: inherit;
   }
   @media (max-width: 1140px) {
+    .stats {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
     .th {
       grid-template-columns: minmax(0, 1fr);
       gap: 24px;
@@ -1201,6 +1247,9 @@
     }
   }
   @media (max-width: 720px) {
+    .stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
     .lane {
       grid-template-columns: minmax(0, 1fr);
     }

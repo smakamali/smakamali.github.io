@@ -18,7 +18,7 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
-      contents: write # saves new posts
+      contents: write # saves new posts and the project count
       actions: write # keeps the daily run switched on
     steps:
       # GitHub pauses scheduled workflows after 60 days without repository activity; this resets the clock
@@ -38,21 +38,25 @@ jobs:
       - run: npm ci
       - name: Look for new posts
         run: npm run posts
+      - name: Count public projects
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: npm run projects
       - run: npm run check
       - run: npm test
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run e2e
-      # if this fails, the new posts are still published now and saved by the next run
-      - name: Save new posts
+      # if this fails, the changes are still published now and saved by the next run
+      - name: Save new posts and project count
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git diff --quiet src/content/posts.json && exit 0
+          git diff --quiet src/content/posts.json src/content/stats.json && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Add new Medium posts' src/content/posts.json
+          git commit -m 'Update Medium posts and project count' src/content/posts.json src/content/stats.json
           git push "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" HEAD:main
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
         with:
