@@ -376,7 +376,7 @@
     color: var(--mut);
   }
   .stats + .note {
-    margin: 12px 0 48px;
+    margin: 12px 0 40px;
   }
   .th {
     display: grid;
@@ -538,8 +538,68 @@
   .arch {
     margin-top: 28px;
   }
-  .rags {
-    margin-top: 64px;
+  /* research carousel: scrolls sideways by itself; src/scripts/deck.ts adds arrows, dots and a fitting height */
+  .rail {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .rail > button {
+    width: 44px;
+    justify-content: center;
+    padding: 0;
+    border-radius: 50%;
+  }
+  .rail > button:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+  .dots {
+    display: flex;
+  }
+  .dots button {
+    border: 0;
+    padding: 0;
+    width: 28px;
+    justify-content: center;
+  }
+  .dots i {
+    width: 10px;
+    height: 10px;
+    border-radius: 5px;
+    border: 1.5px solid var(--ctl);
+    transition: width 0.2s;
+  }
+  .dots [aria-current] i {
+    width: 24px;
+    background: var(--mark);
+    border-color: var(--mark);
+  }
+  .deck {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    overflow: auto hidden;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    transition: height 0.3s;
+  }
+  .slide {
+    flex: 0 0 calc(100% - 56px);
+    scroll-snap-align: start;
+    padding: 28px;
+    border: 1px solid var(--edge);
+    border-radius: 14px;
+  }
+  .slide:last-child {
+    flex-basis: 100%;
+  }
+  .slide .th {
+    gap: 32px;
+  }
+  .slide .arch {
+    margin-top: 0;
   }
   .qs {
     display: grid;
@@ -551,7 +611,7 @@
   }
   .rag {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 236px), 1fr));
     gap: 20px;
   }
   .rag[data-mode="hybrid"] .ctx {
@@ -604,7 +664,7 @@
   }
   .bars:not([hidden]) {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 236px), 1fr));
     gap: 4px 28px;
   }
   .bars h4.sub {
@@ -1424,6 +1484,16 @@
     section {
       padding-block: 48px;
     }
+    .slide {
+      flex-basis: calc(100% - 24px);
+      padding: 16px 12px;
+    }
+    .deck {
+      gap: 10px;
+    }
+    .slide .fig {
+      padding: 16px 12px;
+    }
     .pub {
       grid-template-columns: minmax(0, 1fr) 120px;
     }
@@ -1497,5 +1567,12 @@
     * {
       transition: none !important;
     }
+  }
+}
+
+@media print {
+  .deck {
+    display: block;
+    height: auto !important;
   }
 }

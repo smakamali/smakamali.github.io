@@ -7,7 +7,7 @@ import { plain } from '../lib/text';
 interface Props { title?: string; noindex?: boolean }
 const { title, noindex = false } = Astro.props;
 const name = title ? `${title} | ${profile.name}` : `${profile.heading} | ${profile.theme}`;
-const nav = ['Experience', 'Research', 'Publications', 'Patents', 'Projects', 'Education', 'Blog'];
+const nav = ['Experience', 'Education', 'Research', 'Publications', 'Projects', 'Patents', 'Blog'];
 const description = plain(profile.intro[0]);
 const page = new URL('/', Astro.site).href;
 const card = new URL('/social-card.png', Astro.site).href;

@@ -13,7 +13,7 @@ const measures = [['Faithfulness to the sources', 2], ['Similarity to the refere
   <div class="seg js" role="group" aria-label="How to search" id="rm">{modes.map(([id, name]) => <button data-m={id} aria-pressed={id === mode ? 'true' : 'false'}>{name}</button>)}</div>
   <div class="rag" id="rb" data-mode={mode}>
     <div id="rv">
-      <svg viewBox="0 0 304 262" role="img" aria-label="Passages as numbered dots. The ones closest to the question are retrieved." set:html={drawVectors(question, k)} />
+      <svg viewBox="0 0 304 226" role="img" aria-label="Passages as numbered dots. The ones closest to the question are retrieved." set:html={drawVectors(question, k)} />
       <div class="js"><label for="rk">Passages to retrieve: <output id="rkv">{k}</output></label><input id="rk" type="range" min="1" max={PASSAGES.length} step="1" value={k} autocomplete="off" /></div>
     </div>
     <div id="rg" hidden>

@@ -3,11 +3,13 @@ import { expect, test } from '@playwright/test';
 
 const load = (name: string) => JSON.parse(readFileSync(`src/content/${name}.json`, 'utf8'));
 const saved = load('stats');
-const numbers = '#research .stats [data-count]';
+// low enough that the cards wait below the screen when the page opens
+test.use({ viewport: { width: 1280, height: 600 } });
+const numbers = '#glance .stats [data-count]';
 
 test('the score cards show the saved and counted numbers, and link to their source', async ({ page }) => {
   await page.goto('/');
-  const card = (name: string) => page.locator('#research .stats a').filter({ hasText: name });
+  const card = (name: string) => page.locator('#glance .stats a').filter({ hasText: name });
   for (const [name, n] of [['Publications', saved.publications], ['Citations', saved.citations], ['h-index', saved.hIndex], ['Patents', load('patents').length], ['Open source projects', saved.repositories]] as const) {
     await expect(card(name).locator('[data-count]')).toHaveAttribute('data-count', String(n));
     await expect(card(name)).toHaveAccessibleName(new RegExp(`^${n} ${name}`));
@@ -28,7 +30,7 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
     await page.evaluate(() => {
       const seen: string[] = [];
       (window as never as { seen: string[] }).seen = seen;
-      const note = () => { seen.push(document.querySelectorAll('#research .stats [data-count]')[1].textContent!); requestAnimationFrame(note); };
+      const note = () => { seen.push(document.querySelectorAll('#glance .stats [data-count]')[1].textContent!); requestAnimationFrame(note); };
       note();
       document.querySelector('.stats')!.scrollIntoView({ block: 'center' });
     });
@@ -69,7 +71,7 @@ test('goes by the latest position when the browser reports several at once', asy
     };
   });
   await page.goto('/');
-  await page.locator('#research .stats').scrollIntoViewIfNeeded();
-  const first = page.locator('#research [data-count]').first();
+  await page.locator('#glance .stats').scrollIntoViewIfNeeded();
+  const first = page.locator('#glance [data-count]').first();
   await expect(first).toHaveText((await first.getAttribute('data-count'))!);
 });

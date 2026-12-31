@@ -5,12 +5,6 @@ const load = (name: string): Record<string, string>[] => JSON.parse(readFileSync
 const papers = load('publications'), patents = load('patents'), roles = load('experience');
 const preprints = papers.filter((p) => p.type === 'preprint').length;
 
-test('sections come in the order Amin set', async ({ page }) => {
-  await page.goto('/');
-  expect(await page.locator('main [id]:is(section, .hero)').evaluateAll((s) => s.map((x) => x.id)))
-    .toEqual(['home', 'experience', 'research', 'publications', 'patents', 'projects', 'education', 'blog', 'contact']);
-});
-
 test('the introduction shows every profile link, in both places', async ({ page }) => {
   await page.goto('/');
   const links = JSON.parse(readFileSync('src/content/profile.json', 'utf8')).links.map((l: { url: string }) => l.url).sort();

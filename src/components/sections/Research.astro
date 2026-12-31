@@ -4,7 +4,6 @@ import { START, drawGraph, drawMatrix, sqlFor } from '../../lib/joingraph';
 import { CAPTION, PLANS, drawPlans, explain } from '../../lib/roq';
 import RagFigure from '../RagFigure.astro';
 import Section from '../Section.astro';
-import Stats from '../Stats.astro';
 
 const plans = drawPlans(PLANS, 'cons', 1, 600);
 const on = new Set(START);
@@ -25,62 +24,78 @@ const retrieval = [
   ['ghanadian2026enhancing', 'Enhancing Scientific Literature Chatbots with Retrieval-Augmented Generation', 'arXiv 2026'],
 ];
 const steps = ['Embed the tables', 'Augment the plan', 'Convolve the tree', 'Estimate time and risk'];
+const cards = ['Vector and graph retrieval for chatbots', 'Robust plan evaluation', 'Learning from the structure of queries', "Inside Roq's cost model"];
 ---
 <Section id="research" title="Research" sql="SELECT theme, figure FROM research;">
-  <Stats />
-  <div class="th">
-    <div>
-      <h3>Robust query optimization</h3>
-      <p>A database can run the same query in many ways, and it picks a plan using cost estimates that are often wrong. Roq predicts how long each plan will take and how uncertain that prediction is, then takes the risk into account when it chooses.</p>
-      <p>I also study when a learned cost model should be trusted, so that a system can fall back to the database's classic model when it shouldn't.</p>
-      <ul class="rel">{robust.map(([id, title, where]) => <li><a href={`#${id}`}>{title}</a> <span>{where}</span></li>)}</ul>
-    </div>
-    <figure class="fig" data-figure="roq">
-      <div class="seg js" role="group" aria-label="How to choose a plan"><button data-v="cons" aria-pressed="true">Conservative cost</button><button data-v="risk" aria-pressed="false">Suboptimality risk</button></div>
-      <svg id="roq" role="img" aria-label="Predicted cost and uncertainty of four candidate query plans" viewBox={`0 0 600 ${plans.height}`} style={`height:${plans.height}px`} set:html={plans.svg} />
-      <div id="vc" class="js"><label for="k">Weight given to risk: <output id="kv">1.0</output></label><input id="k" type="range" min="0" max="2" step="0.1" value="1" autocomplete="off" /></div>
-      <div id="vr" hidden>
-        <label for="sd">Uncertainty of Plan A's prediction: <output id="sdv">28</output></label><input id="sd" type="range" min="4" max="40" step="1" value="28" autocomplete="off" />
-        <div class="pick" role="group" aria-label="Plan to examine"><span>Examine</span><span id="pk">{PLANS.map((p, i) => <button data-p={i} aria-pressed={i === 1 ? 'true' : 'false'} aria-label={`Examine ${p.name}`}>{p.name.slice(-1)}</button>)}</span></div>
-        <div id="pairs"></div>
-      </div>
-      <p class="say" id="ps" aria-live="polite">{explain(PLANS, 'cons', 1)}</p>
-      <figcaption id="pc">{CAPTION.cons}</figcaption>
-    </figure>
+  <div class="rail js">
+    <button id="dp" aria-label="Previous card" disabled><span aria-hidden="true">←</span></button>
+    <div class="dots" id="dd">{cards.map((name, i) => <button aria-label={name} aria-current={i === 0 ? 'true' : undefined}><i /></button>)}</div>
+    <button id="dx" aria-label="Next card"><span aria-hidden="true">→</span></button>
+    <span class="note" id="dn" aria-live="polite">1 of {cards.length}</span>
   </div>
-  <div class="th">
-    <div>
-      <h3>Learning from the structure of queries</h3>
-      <p>A query is a graph of tables and joins, and a plan is a tree of operations. I use graph neural networks to learn from both, so that a model can estimate join sizes and costs, and find better join orders.</p>
-      <ul class="rel">{structure.map(([id, title, where]) => <li><a href={`#${id}`}>{title}</a> <span>{where}</span></li>)}</ul>
-    </div>
-    <figure class="fig" data-figure="joingraph">
-      <div class="jg">
-        <svg id="graph" viewBox="0 0 420 305" role="group" aria-label="Join graph. Select a table to add or remove it." set:html={drawGraph(on)} />
-        <div><pre id="sq" tabindex="0" aria-label="Query for the selected tables">{sqlFor(on)}</pre><div id="mat" class="mat" role="img" aria-label="Adjacency matrix of the selected tables" style={`grid-template-columns:repeat(${on.size + 1},27px)`} set:html={drawMatrix(on)} /></div>
+  <div class="deck" id="deck" role="group" aria-roledescription="carousel" aria-label="Research themes">
+    <div class="slide" role="group" aria-roledescription="card" aria-label={`${cards[0]}, 1 of ${cards.length}`}>
+      <div class="th">
+        <div>
+          <h3>Vector and graph retrieval for chatbots</h3>
+          <p>A chatbot gives better-grounded answers when it first looks up relevant sources. With colleagues at Health Canada, I compared three ways to do that for scientific literature: finding passages with a similar meaning, following links in a graph of concepts, and combining the two.</p>
+          <p>The hybrid approach scored highest on both measures, narrowly ahead of vector search.</p>
+          <ul class="rel">{retrieval.map(([id, title, where]) => <li><a href={`#${id}`}>{title}</a> <span>{where}</span></li>)}<li><a href="https://github.com/PMRA-DSA/dsa-public/tree/main/LitChat">Chatbot details and test sets</a> <span>GitHub</span></li></ul>
+        </div>
+        <RagFigure />
       </div>
-      <figcaption>Select a table to add or remove it. The query and the adjacency matrix of its join graph follow. Only one side of the diagonal is needed, because joins have no direction here.</figcaption>
-    </figure>
-  </div>
-  <figure class="fig arch" aria-labelledby="ah">
-    <h3 id="ah">Inside Roq's cost model</h3>
-    <p class="note" style="margin:0 0 16px">The model reads the query and one candidate plan together. This figure uses the tables you select in the join graph above.</p>
-    <ol class="steps" id="st">{steps.map((s, i) => <li><button data-s={i} aria-pressed={i === 1 ? 'true' : 'false'}>{s}</button></li>)}</ol>
-    <p class="say" id="as" aria-live="polite">{SAY[1]}</p>
-    <div class="flow">
-      <div class="box" data-b="0"><h4>Query processor (GNN)</h4><div id="emb" set:html={model.tables} /><h4 class="sub">Query embedding</h4><div id="qe" set:html={model.query} /></div>
-      <div class="box on" data-b="1 2"><h4>Plan processor (tree convolution)</h4><svg id="tree" role="img" aria-label={model.treeLabel} viewBox={`0 0 440 ${model.treeHeight}`} style={`height:${model.treeHeight}px`} set:html={model.tree} /><div class="act2"><button id="mv" hidden>Move the filter</button></div></div>
-      <div class="box" data-b="3"><h4>Estimator</h4><h4 class="sub">Plan embedding</h4><div id="pe" set:html={model.plan} /><h4 class="sub">Joined with the query embedding</h4><div id="ce" set:html={model.both} /><svg id="out" viewBox="0 0 240 120" role="img" aria-label="Predicted execution time as a curve with an expected value and a variance" set:html={model.output} /></div>
     </div>
-    <figcaption>Based on the architecture in the Roq paper (Figure 4), with vectors of 4 numbers instead of the real sizes. The weights are toy values, not a trained model.</figcaption>
-  </figure>
-  <div class="th rags">
-    <div>
-      <h3>Vector and graph retrieval for chatbots</h3>
-      <p>A chatbot gives better-grounded answers when it first looks up relevant sources. With colleagues at Health Canada, I compared three ways to do that for scientific literature: finding passages with a similar meaning, following links in a graph of concepts, and combining the two.</p>
-      <p>The hybrid approach scored highest on both measures, narrowly ahead of vector search.</p>
-      <ul class="rel">{retrieval.map(([id, title, where]) => <li><a href={`#${id}`}>{title}</a> <span>{where}</span></li>)}<li><a href="https://github.com/PMRA-DSA/dsa-public/tree/main/LitChat">Chatbot details and test sets</a> <span>GitHub</span></li></ul>
+    <div class="slide" role="group" aria-roledescription="card" aria-label={`${cards[1]}, 2 of ${cards.length}`}>
+      <div class="th">
+        <div>
+          <h3>Robust plan evaluation</h3>
+          <p>A database can run the same query in many ways, and it picks a plan using cost estimates that are often wrong. Roq predicts how long each plan will take and how uncertain that prediction is, then takes the risk into account when it chooses.</p>
+          <p>I also study when a learned cost model should be trusted, so that a system can fall back to the database's classic model when it shouldn't.</p>
+          <ul class="rel">{robust.map(([id, title, where]) => <li><a href={`#${id}`}>{title}</a> <span>{where}</span></li>)}</ul>
+        </div>
+        <figure class="fig" data-figure="roq">
+          <div class="seg js" role="group" aria-label="How to choose a plan"><button data-v="cons" aria-pressed="true">Conservative cost</button><button data-v="risk" aria-pressed="false">Suboptimality risk</button></div>
+          <svg id="roq" role="img" aria-label="Predicted cost and uncertainty of four candidate query plans" viewBox={`0 0 600 ${plans.height}`} style={`height:${plans.height}px`} set:html={plans.svg} />
+          <div id="vc" class="js"><label for="k">Weight given to risk: <output id="kv">1.0</output></label><input id="k" type="range" min="0" max="2" step="0.1" value="1" autocomplete="off" /></div>
+          <div id="vr" hidden>
+            <label for="sd">Uncertainty of Plan A's prediction: <output id="sdv">28</output></label><input id="sd" type="range" min="4" max="40" step="1" value="28" autocomplete="off" />
+            <div class="pick" role="group" aria-label="Plan to examine"><span>Examine</span><span id="pk">{PLANS.map((p, i) => <button data-p={i} aria-pressed={i === 1 ? 'true' : 'false'} aria-label={`Examine ${p.name}`}>{p.name.slice(-1)}</button>)}</span></div>
+            <div id="pairs"></div>
+          </div>
+          <p class="say" id="ps" aria-live="polite">{explain(PLANS, 'cons', 1)}</p>
+          <figcaption id="pc">{CAPTION.cons}</figcaption>
+        </figure>
+      </div>
     </div>
-    <RagFigure />
+    <div class="slide" role="group" aria-roledescription="card" aria-label={`${cards[2]}, 3 of ${cards.length}`}>
+      <div class="th">
+        <div>
+          <h3>Learning from the structure of queries</h3>
+          <p>A query is a graph of tables and joins, and a plan is a tree of operations. I use graph neural networks to learn from both, so that a model can estimate join sizes and costs, and find better join orders.</p>
+          <ul class="rel">{structure.map(([id, title, where]) => <li><a href={`#${id}`}>{title}</a> <span>{where}</span></li>)}</ul>
+        </div>
+        <figure class="fig" data-figure="joingraph">
+          <div class="jg">
+            <svg id="graph" viewBox="0 0 420 305" role="group" aria-label="Join graph. Select a table to add or remove it." set:html={drawGraph(on)} />
+            <div><pre id="sq" tabindex="0" aria-label="Query for the selected tables">{sqlFor(on)}</pre><div id="mat" class="mat" role="img" aria-label="Adjacency matrix of the selected tables" style={`grid-template-columns:repeat(${on.size + 1},27px)`} set:html={drawMatrix(on)} /></div>
+          </div>
+          <figcaption>Select a table to add or remove it. The query and the adjacency matrix of its join graph follow. Only one side of the diagonal is needed, because joins have no direction here.</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="slide" role="group" aria-roledescription="card" aria-label={`${cards[3]}, 4 of ${cards.length}`}>
+      <h3>Inside Roq's cost model</h3>
+      <figure class="fig arch" aria-label="Inside Roq's cost model">
+        <p class="note" style="margin:0 0 16px">The model reads the query and one candidate plan together. This figure uses the tables you select in the join graph on the previous card.</p>
+        <ol class="steps" id="st">{steps.map((s, i) => <li><button data-s={i} aria-pressed={i === 1 ? 'true' : 'false'}>{s}</button></li>)}</ol>
+        <p class="say" id="as" aria-live="polite">{SAY[1]}</p>
+        <div class="flow">
+          <div class="box" data-b="0"><h4>Query processor (GNN)</h4><div id="emb" set:html={model.tables} /><h4 class="sub">Query embedding</h4><div id="qe" set:html={model.query} /></div>
+          <div class="box on" data-b="1 2"><h4>Plan processor (tree convolution)</h4><svg id="tree" role="img" aria-label={model.treeLabel} viewBox={`0 0 440 ${model.treeHeight}`} style={`height:${model.treeHeight}px`} set:html={model.tree} /><div class="act2"><button id="mv" hidden>Move the filter</button></div></div>
+          <div class="box" data-b="3"><h4>Estimator</h4><h4 class="sub">Plan embedding</h4><div id="pe" set:html={model.plan} /><h4 class="sub">Joined with the query embedding</h4><div id="ce" set:html={model.both} /><svg id="out" viewBox="0 0 240 120" role="img" aria-label="Predicted execution time as a curve with an expected value and a variance" set:html={model.output} /></div>
+        </div>
+        <figcaption>Based on the architecture in the Roq paper (Figure 4), with vectors of 4 numbers instead of the real sizes. The weights are toy values, not a trained model.</figcaption>
+      </figure>
+    </div>
   </div>
 </Section>
