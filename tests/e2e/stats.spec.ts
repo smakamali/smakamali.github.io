@@ -47,7 +47,7 @@ test('scrolling past the cards does not use up the animation', async ({ page }) 
   await page.goto('/');
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Blog' }).click();
   await expect(page.locator('#blog')).toBeInViewport();
-  expect(await page.locator(numbers).allTextContents()).toContain('0');
+  for (const n of await page.locator(numbers).allTextContents()) expect(n).toBe('0');
 });
 
 test.describe('without JavaScript', () => {
