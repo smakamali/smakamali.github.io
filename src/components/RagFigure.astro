@@ -23,7 +23,7 @@ const measures = [['Faithfulness to the sources', 2], ['Similarity to the refere
     <div class="ctx"><h4>What the language model receives</h4><ul id="rl" set:html={listContext(start)} /></div>
   </div>
   <p class="say" id="rs" aria-live="polite">{explain(question, start)}</p>
-  <figcaption>Illustrative example: the questions, passages and positions are made up for this figure. The amber mark is the question, or the concept it names.</figcaption>
+  <figcaption>Illustrative example: the questions and passages were written for this figure, and the positions are not real embeddings. The amber mark is the question, or the concept it names.</figcaption>
   <div class="res">
     <h4>Measured in the paper</h4>
     <div class="seg js" role="group" aria-label="Test set" id="rt">{tests.map(([id, name], i) => <button data-t={id} aria-pressed={i === 0 ? 'true' : 'false'}>{name}</button>)}</div>
