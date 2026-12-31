@@ -92,6 +92,7 @@ const loaders: Record<string, () => Promise<unknown>> = {
   timeline: () => import('./timeline'),
   roq: () => import('./roq'),
   joingraph: () => import('./joingraph'),
+  rag: () => import('./rag'),
 };
 const near = new IntersectionObserver((entries) => {
   for (const e of entries) {

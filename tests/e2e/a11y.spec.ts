@@ -18,6 +18,7 @@ for (const width of [360, 768, 1280, 1920]) for (const mode of ['dark', 'light']
       await expect(f).toHaveAttribute('data-ready', '');
     }
     await page.getByRole('button', { name: 'Suboptimality risk' }).click();
+    await page.getByRole('button', { name: 'Hybrid', exact: true }).click();
     for (const t of ['ci', 'it', 'n']) await page.locator(`#graph [data-k=${t}]`).press('Enter');
     await page.getByRole('button', { name: 'Convolve the tree' }).click();
     await page.locator('details:not([open])').evaluateAll((d) => d.forEach((x) => { (x as HTMLDetailsElement).open = true; }));

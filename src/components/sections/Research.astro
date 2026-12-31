@@ -2,6 +2,7 @@
 import { SAY, drawModel } from '../../lib/architecture';
 import { START, drawGraph, drawMatrix, sqlFor } from '../../lib/joingraph';
 import { CAPTION, PLANS, drawPlans, explain } from '../../lib/roq';
+import RagFigure from '../RagFigure.astro';
 import Section from '../Section.astro';
 import Stats from '../Stats.astro';
 
@@ -19,6 +20,9 @@ const structure = [
   ['chang2024novel', 'A Novel Technique for Query Plan Representation Based on Graph Neural Nets', '2024'],
   ['liu2024novel', 'A novel framework for join order selection', 'IEEE BigData 2024'],
   ['join-cardinality', 'Learned join cardinality estimation using a join graph representation', 'US 12,287,788 B2'],
+];
+const retrieval = [
+  ['ghanadian2026enhancing', 'Enhancing Scientific Literature Chatbots with Retrieval-Augmented Generation', 'arXiv 2026'],
 ];
 const steps = ['Embed the tables', 'Augment the plan', 'Convolve the tree', 'Estimate time and risk'];
 ---
@@ -70,4 +74,13 @@ const steps = ['Embed the tables', 'Augment the plan', 'Convolve the tree', 'Est
     </div>
     <figcaption>Based on the architecture in the Roq paper (Figure 4), with vectors of 4 numbers instead of the real sizes. The weights are toy values, not a trained model.</figcaption>
   </figure>
+  <div class="th rags">
+    <div>
+      <h3>Vector and graph retrieval for chatbots</h3>
+      <p>A chatbot gives better-grounded answers when it first looks up relevant sources. With colleagues at Health Canada, I compared three ways to do that for scientific literature: finding passages with a similar meaning, following links in a graph of concepts, and combining the two.</p>
+      <p>The hybrid approach scored highest on both measures, narrowly ahead of vector search.</p>
+      <ul class="rel">{retrieval.map(([id, title, where]) => <li><a href={`#${id}`}>{title}</a> <span>{where}</span></li>)}<li><a href="https://github.com/PMRA-DSA/dsa-public/tree/main/LitChat">Chatbot details and test sets</a> <span>GitHub</span></li></ul>
+    </div>
+    <RagFigure />
+  </div>
 </Section>
