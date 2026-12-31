@@ -1,5 +1,6 @@
 import { $, all, reveal } from './dom';
 import { glide } from './glide';
+import './deck';
 import './stats';
 
 const root = document.documentElement;
@@ -92,14 +93,18 @@ const loaders: Record<string, () => Promise<unknown>> = {
   timeline: () => import('./timeline'),
   roq: () => import('./roq'),
   joingraph: () => import('./joingraph'),
+  rag: () => import('./rag'),
 };
 const near = new IntersectionObserver((entries) => {
   for (const e of entries) {
     if (!e.isIntersecting) continue;
     near.unobserve(e.target);
-    const figure = e.target as HTMLElement;
-    void loaders[figure.dataset.figure!]().then(() => { figure.dataset.ready = ''; });
+    const box = e.target as HTMLElement;
+    for (const figure of box.dataset.figure ? [box] : all('[data-figure]', box)) {
+      void loaders[figure.dataset.figure!]().then(() => { figure.dataset.ready = ''; });
+    }
   }
 }, { rootMargin: '800px 0px' });
-all('[data-figure]').forEach((f) => near.observe(f));
+// cards that wait beside the visible one never count as near, so the whole carousel is watched instead
+all('[data-figure]').forEach((f) => near.observe(f.closest('.deck') ?? f));
 if ($('pubs')) void import('./publications');

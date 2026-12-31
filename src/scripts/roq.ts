@@ -20,11 +20,11 @@ function draw() {
   if (view === 'risk') $('pairs').innerHTML = drawPairs(plans, examined);
 }
 
-document.querySelector('.seg')!.addEventListener('click', (e) => {
+document.querySelector('[data-figure="roq"] .seg')!.addEventListener('click', (e) => {
   const b = button(e);
   if (!b) return;
   view = b.dataset.v as View;
-  for (const x of all('.seg button')) x.setAttribute('aria-pressed', String(x === b));
+  for (const x of all('[data-figure="roq"] .seg button')) x.setAttribute('aria-pressed', String(x === b));
   $('vc').hidden = view !== 'cons';
   $('vr').hidden = view !== 'risk';
   draw();

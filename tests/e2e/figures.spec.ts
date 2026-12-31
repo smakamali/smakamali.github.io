@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
+import { showCard } from './cards';
 
 const load = (name: string) => JSON.parse(readFileSync(`src/content/${name}.json`, 'utf8'));
 const roles = load('experience'), older = load('older-papers').map((p: { id: string }) => p.id);
@@ -12,6 +13,7 @@ const open = async (page: Page, figure: string) => {
   await page.goto('/');
   await page.locator(`[data-figure=${figure}]`).scrollIntoViewIfNeeded();
   await page.locator(`[data-figure=${figure}][data-ready]`).waitFor();
+  await showCard(page, `[data-figure=${figure}]`);
 };
 
 test('plan selection: both views answer to the keyboard', async ({ page }) => {
@@ -41,14 +43,45 @@ test('join graph drives the query, the matrix and the cost model', async ({ page
   await expect(cast).toBeFocused();
   await expect(page.locator('#sq')).toContainText('t.id = ci.movie_id');
   await expect(page.locator('#emb .er')).toHaveCount(5);
+  await showCard(page, '#tree');
   await page.getByRole('button', { name: 'Convolve the tree' }).press('Enter');
   await expect(page.getByRole('button', { name: 'Move the filter' })).toBeVisible();
+  await showCard(page, '#graph');
   for (const t of await page.locator('#graph [aria-pressed=true]').evaluateAll((g) => g.map((x) => x.getAttribute('aria-label')!))) {
     await page.getByRole('button', { name: t, exact: true }).press('Space');
   }
   await expect(page.locator('#sq')).toHaveText('Select a table to start a query.');
   await expect(page.locator('#emb')).toHaveText('Select a table in the join graph.');
   await expect(page.locator('#tree > *')).toHaveCount(0);
+});
+
+test('vector and graph retrieval: each method, both sliders and the results switch', async ({ page }) => {
+  await open(page, 'rag');
+  const figure = page.locator('[data-figure=rag]'), say = page.locator('#rs');
+  const passages = page.getByRole('slider', { name: /Passages to retrieve/ }), steps = page.getByRole('slider', { name: /Steps to follow/ });
+  await expect(say).toContainText('Not enough');
+  await expect(steps).toBeHidden();
+  await passages.press('ArrowRight');
+  await expect(say).toContainText('Enough to answer');
+  await figure.getByRole('button', { name: 'Graph', exact: true }).press('Enter');
+  await expect(passages).toBeHidden();
+  await expect(page.locator('#rv')).toBeHidden();
+  await expect(say).toContainText('Enough to answer');
+  await steps.press('Home');
+  await expect(say).toContainText('Not enough');
+  await figure.getByRole('button', { name: 'Hybrid', exact: true }).press('Enter');
+  await expect(page.locator('#rv')).toBeVisible();
+  await expect(page.locator('#rg')).toBeVisible();
+  await expect(page.locator('#rl li')).toHaveCount(6);
+  await figure.getByRole('button', { name: /glyphosate/ }).press('Enter');
+  await expect(say).toContainText('EPSP synthase');
+  await expect(page.locator('#r-database')).toBeHidden();
+  await figure.getByRole('button', { name: 'Database' }).press('Enter');
+  await expect(page.locator('#r-database')).toContainText('0.834');
+  await expect(page.locator('#r-paper')).toBeHidden();
+  // the plan figure keeps its own buttons
+  await showCard(page, '#roq');
+  await expect(page.getByRole('button', { name: 'Conservative cost' })).toHaveAttribute('aria-pressed', 'true');
 });
 
 test('every timeline item names itself and links to the right place', async ({ page }) => {
@@ -78,8 +111,10 @@ test.describe('by touch, on a phone', () => {
     await open(page, 'timeline');
     await page.locator('[data-figure=joingraph]').scrollIntoViewIfNeeded();
     await page.locator('[data-figure=joingraph][data-ready]').waitFor();
+    await showCard(page, '#roq');
     await page.getByRole('button', { name: 'Suboptimality risk' }).tap();
     await expect(page.locator('#pairs .pr')).toHaveCount(4);
+    await showCard(page, '#graph');
     await page.getByRole('button', { name: 'info_type' }).tap();
     await expect(page.locator('#sq')).toContainText('info_type');
     await page.locator(`#tl [data-e="${roles[0].id}"]`).tap();
@@ -91,7 +126,7 @@ test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
   test('each figure still shows a picture and its caption', async ({ page }) => {
     await page.goto('/');
-    for (const id of ['#roq', '#graph', '#tree', '#out']) expect(await page.locator(`${id} > *`).count(), id).toBeGreaterThan(4);
+    for (const id of ['#roq', '#graph', '#tree', '#out', '#rv svg']) expect(await page.locator(`${id} > *`).count(), id).toBeGreaterThan(4);
     await expect(page.locator('#tl .rl')).toHaveCount(bars);
     await expect(page.locator('#sq')).toContainText('SELECT COUNT(*)');
     await expect(page.locator('#pc')).toContainText('Illustrative numbers');

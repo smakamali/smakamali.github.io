@@ -20,9 +20,11 @@ const cards = [
 ];
 const asOf = new Date(saved.asOf).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
 ---
-<ul class="stats">
+<div class="w" id="glance">
+<ul class="stats" aria-label="Key figures">
   {cards.map(({ n, plus = '', name, more, href }) => (
     <li><a href={href}><span class="sr-only">{n}{plus} </span><b aria-hidden="true"><span data-count={n}>{n}</span>{plus}</b>{name}{more && <small>{more}</small>}</a></li>
   ))}
 </ul>
 <p class="note">Publications, citations and h-index are from Google Scholar as of {asOf}.</p>
+</div>

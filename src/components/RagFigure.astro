@@ -1,0 +1,45 @@
+---
+/** Vector, graph and hybrid retrieval. src/scripts/rag.ts makes it interactive; without scripts it shows one search and one set of results. */
+import { BEGIN, PASSAGES, QUESTIONS, RESULTS, drawConcepts, drawVectors, explain, listContext, retrieve } from '../lib/rag';
+
+const { question, mode, k, hops } = BEGIN;
+const start = retrieve(question, mode, k, hops);
+const modes = [['vector', 'Vector'], ['graph', 'Graph'], ['hybrid', 'Hybrid']];
+const tests = [['paper', 'One paper'], ['database', 'Database']] as const;
+const measures = [['Faithfulness to the sources', 2], ['Similarity to the reference answer', 0]] as const;
+---
+<figure class="fig" data-figure="rag">
+  <div class="qs js" role="group" aria-label="Question">{QUESTIONS.map((q) => <button data-q={q.id} aria-pressed={q === question ? 'true' : 'false'}>{q.text}</button>)}</div>
+  <div class="seg js" role="group" aria-label="How to search" id="rm">{modes.map(([id, name]) => <button data-m={id} aria-pressed={id === mode ? 'true' : 'false'}>{name}</button>)}</div>
+  <div class="rag" id="rb" data-mode={mode}>
+    <div id="rv">
+      <svg viewBox="0 0 304 226" role="img" aria-label="Passages as numbered dots. The ones closest to the question are retrieved." set:html={drawVectors(question, k)} />
+      <div class="js"><label for="rk">Passages to retrieve: <output id="rkv">{k}</output></label><input id="rk" type="range" min="1" max={PASSAGES.length} step="1" value={k} autocomplete="off" /></div>
+    </div>
+    <div id="rg" hidden>
+      <svg viewBox="0 0 304 262" role="img" aria-label="Concepts joined by links. The search starts at the concept named in the question and follows the links outward." set:html={drawConcepts(question, hops)} />
+      <div class="js"><label for="rh">Steps to follow: <output id="rhv">{hops}</output></label><input id="rh" type="range" min="1" max="3" step="1" value={hops} autocomplete="off" /></div>
+    </div>
+    <div class="ctx"><h4>What the language model receives</h4><ul id="rl" set:html={listContext(start)} /></div>
+  </div>
+  <p class="say" id="rs" aria-live="polite">{explain(question, start)}</p>
+  <figcaption>Illustrative example: the questions and passages were written for this figure, and the positions are not real embeddings. The amber mark is the question, or the concept it names.</figcaption>
+  <div class="res">
+    <h4>Measured in the paper</h4>
+    <div class="seg js" role="group" aria-label="Test set" id="rt">{tests.map(([id, name], i) => <button data-t={id} aria-pressed={i === 0 ? 'true' : 'false'}>{name}</button>)}</div>
+    {tests.map(([id, name], i) => (
+      <div id={`r-${id}`} class="bars" hidden={i > 0}>
+        {measures.map(([title, at]) => (
+          <div>
+            <h4 class="sub">{title}</h4>
+            {Object.entries(RESULTS[id]).map(([method, v]) => (
+              <div class="score"><span>{method}</span><span class="scale" aria-hidden="true"><i style={`width:${v[at] * 100}%`} /><u style={`left:${(v[at] - v[at + 1]) * 100}%;width:${v[at + 1] * 200}%`} /></span><b>{v[at].toFixed(3)}</b><small>± {v[at + 1].toFixed(3)}</small></div>
+            ))}
+          </div>
+        ))}
+        <p class="sr-only">Test set: {name}</p>
+      </div>
+    ))}
+    <p class="note">Mean and standard deviation from Table 2, on a scale from 0 to 1. The spread is much wider than the gaps between the methods.</p>
+  </div>
+</figure>

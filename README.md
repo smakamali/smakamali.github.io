@@ -16,6 +16,7 @@ Edit the file on GitHub and commit to `main`. The site is checked and published 
 | Degrees | `education.json`; `start` and `end` place it on the timeline, such as `"2013-04"` |
 | Projects | `projects.json`; `"wide": true` makes a half-width card |
 | Papers shown only on the career timeline | `older-papers.json` |
+| Vector and graph retrieval figure | `src/lib/rag.ts`: the example questions, passages and links, and the results from the paper |
 
 Copy an existing entry, change its values and give it a new `id`. The `id` is also the entry's address, such as `aminkamali.com/#kamali2025robust`. Write `**bold**` for bold text in introductions, descriptions, lists and abstracts. Write your name in author lists as `Kamali, A.` or `Kamali, Amin`, so that it shows in bold. The order of projects and degrees is the order in the file; everything else is sorted by date.
 
