@@ -11,6 +11,15 @@ test('sections come in the order Amin set', async ({ page }) => {
     .toEqual(['home', 'experience', 'research', 'publications', 'patents', 'projects', 'education', 'blog', 'contact']);
 });
 
+test('the introduction shows every profile link, in both places', async ({ page }) => {
+  await page.goto('/');
+  const links = JSON.parse(readFileSync('src/content/profile.json', 'utf8')).links.map((l: { url: string }) => l.url).sort();
+  for (const place of ['#home', '#contact']) {
+    const shown = await page.locator(`${place} .links a:not([data-mail])`).evaluateAll((a) => a.map((x) => x.getAttribute('href')!));
+    expect(shown.sort(), place).toEqual(links);
+  }
+});
+
 test('projects and degrees keep the order of their files', async ({ page }) => {
   await page.goto('/');
   expect(await page.locator('#projects h3').allTextContents()).toEqual(load('projects').map((x) => x.name));
@@ -51,7 +60,7 @@ test.describe('publications', () => {
   });
 
   test('Amin’s name is bold in every author list', async ({ page }) => {
-    expect(await page.locator('#pubs .au b').allTextContents()).toEqual(Array(papers.length).fill('Kamali, A.'));
+    expect(await page.locator('#pubs .au b').allTextContents()).toEqual(papers.map(() => expect.stringMatching(/^Kamali, A/)));
   });
 
   test('a link to a filtered-out paper brings it back', async ({ page }) => {

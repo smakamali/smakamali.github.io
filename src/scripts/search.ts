@@ -57,7 +57,10 @@ addEventListener('keydown', (e) => {
 });
 box.addEventListener('input', () => { current = 0; draw(); });
 box.addEventListener('keydown', (e) => {
-  if (e.key === 'Enter') return go(current);
+  if (e.key === 'Enter') {
+    e.preventDefault(); // closing gives focus back to the Search button, which this same key press would click
+    return go(current);
+  }
   if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
   e.preventDefault();
   const n = hits.length || 1;

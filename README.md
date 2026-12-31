@@ -16,7 +16,7 @@ Edit the file on GitHub and commit to `main`. The site is checked and published 
 | Projects | `projects.json`; `"wide": true` makes a half-width card |
 | Papers shown only on the career timeline | `older-papers.json` |
 
-Copy an existing entry, change its values and give it a new `id`. The `id` is also the entry's address, such as `aminkamali.com/#kamali2025robust`. Write `**bold**` for bold text. The order of projects and degrees is the order in the file; everything else is sorted by date.
+Copy an existing entry, change its values and give it a new `id`. The `id` is also the entry's address, such as `aminkamali.com/#kamali2025robust`. Write `**bold**` for bold text in introductions, descriptions, lists and abstracts. Write your name in author lists as `Kamali, A.` or `Kamali, Amin`, so that it shows in bold. The order of projects and degrees is the order in the file; everything else is sorted by date.
 
 A new paper or patent works without a diagram. To give it one, add an SVG under its `id` in `src/components/thumbs.json`.
 

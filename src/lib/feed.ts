@@ -8,6 +8,14 @@ const byline = (author: string, d: Date): string => {
   return `by ${author} on ${day} at ${time}`;
 };
 
+const NAMED: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
+/** Titles can arrive with characters written as `&amp;` or `&#8217;`. The page escapes the result again. */
+const decode = (s: string): string => s.replace(/&(?:#(\d{1,6})|#x([0-9a-f]{1,5})|(amp|lt|gt|quot|apos|nbsp));/gi, (all, dec, hex, name) => {
+  if (name) return NAMED[name.toLowerCase()];
+  const code = dec ? Number(dec) : parseInt(hex, 16);
+  return code > 31 && code <= 0x10ffff ? String.fromCodePoint(code) : all;
+});
+
 /** Main image of a post: the first one hosted on Medium's image server, which leaves out tracking pixels. */
 const mainImage = (html = ''): string | undefined => /<img[^>]+src="(https:\/\/cdn-images-1\.medium\.com\/[^"]+)"/.exec(html)?.[1];
 
@@ -23,9 +31,9 @@ export async function parseFeed(xml: string): Promise<Post[]> {
     const id = /\/p\/([0-9a-f]+)$/.exec(item.guid ?? '')?.[1];
     const url = item.link?.split('?')[0] ?? '';
     const date = new Date(item.isoDate ?? '');
-    if (!id || !item.title || !url.startsWith('https://') || Number.isNaN(date.getTime())) return [];
+    if (!id || !item.title || !url.startsWith('https://') || !URL.canParse(url) || Number.isNaN(date.getTime())) return [];
     const image = mainImage(item['content:encoded'] ?? item.content);
-    return [{ id, title: item.title, url, byline: byline(item.creator ?? 'Amin Kamali', date), date: date.toISOString().slice(0, 10), ...(image && { image }) }];
+    return [{ id, title: decode(item.title), url, byline: byline(item.creator ?? 'Amin Kamali', date), date: date.toISOString().slice(0, 10), ...(image && { image }) }];
   });
 }
 

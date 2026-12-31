@@ -8,8 +8,8 @@ for (const type of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventLi
 
 const ease = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2);
 
-/** `done` runs on arrival, and not when the visitor scrolls away on the way there. */
-export function glide(target: Element, done?: () => void): void {
+/** On arrival the Tab key and screen readers continue from the target, as after a plain link; not when the visitor scrolls away on the way there. */
+export function glide(target: HTMLElement): void {
   const mine = ++run;
   const from = scrollY, began = performance.now();
   const margin = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
@@ -21,7 +21,10 @@ export function glide(target: Element, done?: () => void): void {
     const t = Math.min(1, Math.max(0, now - began) / time);
     scrollTo({ top: from + (goal() - from) * ease(t), behavior: 'instant' });
     if (t < 1) requestAnimationFrame(step);
-    else done?.();
+    else {
+      target.tabIndex = -1;
+      target.focus({ preventScroll: true });
+    }
   };
   requestAnimationFrame(step);
 }

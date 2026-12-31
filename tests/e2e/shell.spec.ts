@@ -1,4 +1,7 @@
+import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
+
+const load = (name: string) => JSON.parse(readFileSync(`src/content/${name}.json`, 'utf8'));
 
 test('the header shrinks and turns into blurred glass once the page scrolls', async ({ page }) => {
   await page.goto('/');
@@ -28,19 +31,22 @@ test('search opens with Ctrl+K, moves by keyboard and jumps to a result', async 
   await page.keyboard.press('Control+k');
   const box = page.getByRole('combobox', { name: 'Search this site' });
   await expect(box).toBeFocused();
-  await box.fill('hybrid cost');
+  await box.fill('a');
   const options = page.getByRole('option');
-  await expect(options).toHaveCount(2);
+  await expect(options.nth(1)).toBeVisible();
   await page.keyboard.press('ArrowDown');
   await expect(options.nth(1)).toHaveAttribute('aria-selected', 'true');
   await page.keyboard.press('Escape');
   await expect(box).toBeHidden();
   await expect(page.getByRole('button', { name: /^Search/ })).toBeFocused();
   await page.keyboard.press('Control+k');
-  await box.fill('health canada');
+  const role = load('experience').at(-1);
+  await box.fill(`${role.role} ${role.company}`);
   await page.keyboard.press('Enter');
-  await expect(page.locator('#health-canada')).toBeInViewport();
-  await expect(page.locator('#health-canada')).toHaveAttribute('open', '');
+  await expect(box).toBeHidden();
+  await expect(page.locator(`#${role.id}`)).toBeInViewport();
+  await expect(page.locator(`#${role.id}`)).toHaveAttribute('open', '');
+  await expect(page.locator(`#${role.id}`)).toBeFocused();
 });
 
 test('search says so when nothing matches', async ({ page }) => {
@@ -69,7 +75,7 @@ test('an unknown address shows the 404 page', async ({ page }) => {
   expect(r?.status()).toBe(404);
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   await page.getByRole('main').getByRole('link', { name: 'Go to the home page' }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Amin Kamali, Ph.D.');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(load('profile').heading);
 });
 
 test('a mangled address after # does not break the page', async ({ page }) => {

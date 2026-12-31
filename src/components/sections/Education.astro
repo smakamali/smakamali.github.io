@@ -14,7 +14,7 @@ const degrees = inFileOrder(await getCollection('education'), file);
         <p class="sch" set:html={bold(d.school)} />
         <p set:html={bold(d.line)} />
         {d.items.length > 0 && <ul>{d.items.map((x) => <li set:html={bold(x)} />)}</ul>}
-        {d.courses.length > 0 && <details><summary>Courses:</summary><ul>{d.courses.map((x) => <li>{x}</li>)}</ul></details>}
+        {d.courses.length > 0 && <details><summary>Courses:</summary><ul>{d.courses.map((x) => <li set:html={bold(x)} />)}</ul></details>}
       </article>
     ))}
   </div>

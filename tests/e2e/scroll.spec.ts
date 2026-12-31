@@ -25,7 +25,8 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
     expect(page.url()).toMatch(/#patents$/);
     const seen = await positions(page);
     expect(seen.length).toBeGreaterThan(8);
-    expect([...seen].sort((a, b) => a - b)).toEqual(seen);
+    // the header shrinks by 32px as the page starts to move, and the browser may correct for that
+    for (const [i, y] of seen.slice(1).entries()) expect(y).toBeGreaterThan(seen[i] - 40);
     const top = await page.locator('#patents').evaluate((e) => e.getBoundingClientRect().top);
     expect(Math.abs(top - 51)).toBeLessThan(2);
     await page.keyboard.press('Tab');

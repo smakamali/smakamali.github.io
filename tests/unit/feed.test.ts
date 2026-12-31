@@ -3,7 +3,7 @@ import { expect, it } from 'vitest';
 import { mergePosts, parseFeed } from '../../src/lib/feed';
 
 const xml = readFileSync(new URL('../fixtures/medium-feed.xml', import.meta.url), 'utf8');
-const saved = JSON.parse(readFileSync(new URL('../../src/content/posts.json', import.meta.url), 'utf8')).filter((p: { date: string }) => p.date < '2024');
+const saved = JSON.parse(readFileSync(new URL('../fixtures/posts.json', import.meta.url), 'utf8'));
 const item = (extra: string, id = 'abc123def456') => `<rss version="2.0"><channel><title>x</title><item><title><![CDATA[A <b>& more]]></title><link>https://medium.com/@a/a-title-${id}?source=rss</link><guid isPermaLink="false">https://medium.com/p/${id}</guid><pubDate>Tue, 05 Jan 2027 20:01:52 GMT</pubDate>${extra}</item></channel></rss>`;
 
 it('reads the three posts in the saved feed', async () => {
@@ -29,4 +29,12 @@ it('takes a post without an image, and ignores a tracking pixel or an unsafe lin
   expect((await parseFeed(item('')))[0].image).toBeUndefined();
   expect((await parseFeed(item('<description><![CDATA[<img src="https://medium.com/_/stat?event=post.clientViewed" width="1" height="1">]]></description>')))[0].image).toBeUndefined();
   expect(await parseFeed(item('').replace('https://medium.com/@a/', 'javascript:'))).toEqual([]);
+});
+
+it('shows encoded characters in a title as characters', async () => {
+  expect((await parseFeed(item('').replace('A <b>& more', 'R&amp;D &#8217;24 &lt;b&gt;')))[0].title).toBe('R&D \u201924 <b>');
+});
+
+it('skips a post whose address is not a valid one', async () => {
+  expect(await parseFeed(item('').replace('https://medium.com/@a/', 'https://a b/'))).toEqual([]);
 });

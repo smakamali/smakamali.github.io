@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { bold } from '../../lib/text';
 import Section from '../Section.astro';
 import Thumb from '../Thumb.astro';
 
@@ -17,7 +18,7 @@ const patents = (await getCollection('patents')).sort((a, b) => a.data.date.loca
             <a href={p.link.url} aria-label={`${p.link.label}: ${p.title}`}>{p.link.label}</a>
             <button class="js" aria-expanded="false" aria-controls={`${id}-abs`}>Abstract</button>
           </div>
-          <div class="more abs" id={`${id}-abs`} hidden>{p.abstract}</div>
+          <div class="more abs" id={`${id}-abs`} hidden set:html={bold(p.abstract)} />
         </div>
         <Thumb id={id} />
       </article>

@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import file from '../../content/projects.json';
 import { inFileOrder } from '../../lib/order';
+import { bold } from '../../lib/text';
 import Section from '../Section.astro';
 const projects = inFileOrder(await getCollection('projects'), file);
 ---
@@ -10,7 +11,7 @@ const projects = inFileOrder(await getCollection('projects'), file);
     {projects.map(({ data: p }) => (
       <article class:list={['card', { big: p.wide }]}>
         <h3>{p.name}</h3>
-        <p>{p.text}</p>
+        <p set:html={bold(p.text)} />
         {p.url ? <p><a href={p.url} aria-label={`View on GitHub: ${p.name}`}>View on GitHub</a></p> : <p class="st">{p.status}</p>}
       </article>
     ))}

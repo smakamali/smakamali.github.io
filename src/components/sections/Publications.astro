@@ -1,15 +1,15 @@
 ---
 import { getCollection } from 'astro:content';
 import profile from '../../content/profile.json';
-import { esc } from '../../lib/text';
+import { bold, esc } from '../../lib/text';
 import Section from '../Section.astro';
 import Thumb from '../Thumb.astro';
 
 const papers = (await getCollection('publications')).sort((a, b) => b.data.sort - a.data.sort);
 const types = ['journal', 'conference', 'preprint'] as const;
 const label = (t: string) => t[0].toUpperCase() + t.slice(1);
-const authors = (s: string) => esc(s).replace('Kamali, A.', '<b>Kamali, A.</b>');
-const scholar = profile.links.find((l) => l.label === 'Google Scholar')!.url;
+const authors = (s: string) => esc(s).replace(/Kamali, A(?:min|\.)/, '<b>$&</b>');
+const scholar = profile.links.find((l) => l.label === 'Google Scholar')?.url;
 ---
 <Section id="publications" title="Selected Publications">
   <p class="sql" id="qsql" aria-hidden="true"><b>SELECT</b> * <b>FROM</b> publications <b>ORDER BY</b> year <b>DESC</b>;</p>
@@ -35,12 +35,12 @@ const scholar = profile.links.find((l) => l.label === 'Google Scholar')!.url;
             <button class="js" aria-expanded="false" aria-controls={`${id}-abs`}>Abstract</button>
             <button class="js" aria-expanded="false" aria-controls={`${id}-bib`}>BibTeX</button>
           </div>
-          <div class="more abs" id={`${id}-abs`} hidden>{p.abstract}</div>
+          <div class="more abs" id={`${id}-abs`} hidden set:html={bold(p.abstract)} />
           <div class="more" id={`${id}-bib`} hidden><pre>{p.bibtex}</pre><button class="js" data-copy>Copy BibTeX</button></div>
         </div>
         <Thumb id={id} />
       </article>
     ))}
   </div>
-  <p style="margin-top:28px">For a complete list refer to my <a href={scholar}>Google Scholar</a> page.</p>
+  {scholar && <p style="margin-top:28px">For a complete list refer to my <a href={scholar}>Google Scholar</a> page.</p>}
 </Section>

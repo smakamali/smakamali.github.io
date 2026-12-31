@@ -1,7 +1,11 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 
-const count = (...names: string[]) => names.reduce((n, f) => n + JSON.parse(readFileSync(`src/content/${f}.json`, 'utf8')).filter((x: { id: string }) => x.id !== 'bsc').length, 0);
+const load = (name: string) => JSON.parse(readFileSync(`src/content/${name}.json`, 'utf8'));
+const roles = load('experience'), older = load('older-papers').map((p: { id: string }) => p.id);
+// degrees without years stay off the timeline
+const bars = roles.length + load('education').filter((d: { start?: number; end?: number }) => d.start && d.end).length;
+const items = bars + load('publications').length + older.length + load('patents').length;
 
 /** figures load their script when they come near the screen */
 const open = async (page: Page, figure: string) => {
@@ -50,7 +54,7 @@ test('join graph drives the query, the matrix and the cost model', async ({ page
 test('every timeline item names itself and links to the right place', async ({ page }) => {
   await open(page, 'timeline');
   const keys = await page.locator('#tl [data-e]').evaluateAll((b) => b.map((x) => (x as HTMLElement).dataset.e!));
-  expect(keys).toHaveLength(count('experience', 'education', 'publications', 'older-papers', 'patents'));
+  expect(keys).toHaveLength(items);
   // big enough to press, and never overlapping (WCAG 2.2 target size)
   const boxes = await page.locator('#tl .mk').evaluateAll((b) => b.map((x) => x.getBoundingClientRect().toJSON()));
   for (const [i, a] of boxes.entries()) {
@@ -63,7 +67,7 @@ test('every timeline item names itself and links to the right place', async ({ p
     await expect(item).toBeFocused();
     expect(await item.getAttribute('aria-label')).toBeTruthy();
     const href = (await page.locator('#ts a').getAttribute('href'))!;
-    if (k.startsWith('msc-')) expect(href).toMatch(/^https:\/\/(doi\.org|www\.mirlabs\.org)\//);
+    if (older.includes(k)) expect(href).toMatch(/^https:\/\//);
     else await expect(page.locator(href)).toHaveCount(1);
   }
 });
@@ -78,8 +82,8 @@ test.describe('by touch, on a phone', () => {
     await expect(page.locator('#pairs .pr')).toHaveCount(4);
     await page.getByRole('button', { name: 'info_type' }).tap();
     await expect(page.locator('#sq')).toContainText('info_type');
-    await page.locator('#tl [data-e="gradhub"]').tap();
-    await expect(page.locator('#ts')).toContainText('GradHub.ai, Jan 2024 – Dec 2026');
+    await page.locator(`#tl [data-e="${roles[0].id}"]`).tap();
+    await expect(page.locator('#ts')).toContainText(`${roles[0].company}, ${roles[0].dates}`);
   });
 });
 
@@ -88,7 +92,7 @@ test.describe('without JavaScript', () => {
   test('each figure still shows a picture and its caption', async ({ page }) => {
     await page.goto('/');
     for (const id of ['#roq', '#graph', '#tree', '#out']) expect(await page.locator(`${id} > *`).count(), id).toBeGreaterThan(4);
-    await expect(page.locator('#tl .rl')).toHaveCount(count('experience', 'education'));
+    await expect(page.locator('#tl .rl')).toHaveCount(bars);
     await expect(page.locator('#sq')).toContainText('SELECT COUNT(*)');
     await expect(page.locator('#pc')).toContainText('Illustrative numbers');
     await expect(page.getByRole('slider')).toHaveCount(0);

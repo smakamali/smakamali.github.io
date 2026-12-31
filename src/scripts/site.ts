@@ -56,11 +56,7 @@ addEventListener('click', (e) => {
   if (location.hash !== link.hash) {
     try { history.pushState(null, '', link.hash); } catch { /* not allowed inside some preview frames */ }
   }
-  // the Tab key continues from the section, as after a plain link
-  glide(target, () => {
-    target.tabIndex = -1;
-    target.focus({ preventScroll: true });
-  });
+  glide(target);
 });
 if (location.hash) reveal(location.hash.slice(1))?.scrollIntoView();
 

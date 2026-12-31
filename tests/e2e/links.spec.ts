@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import sharp from 'sharp';
 
+const profile = JSON.parse(readFileSync('src/content/profile.json', 'utf8'));
 const sections = { 'professional-experience': 'experience', education: 'education', publications: 'publications', patents: 'patents', 'blog-posts': 'blog' };
 for (const [old, id] of Object.entries(sections)) {
   test(`the old address /${old}/ forwards to #${id}`, async ({ page }) => {
@@ -33,12 +34,12 @@ test('every internal link and file resolves', async ({ page, request }) => {
 test('search engines and shared links get the right details', async ({ page, request }) => {
   await page.goto('/');
   const person = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);
-  expect(person).toMatchObject({ '@type': 'Person', name: 'Amin Kamali', url: 'https://aminkamali.com/', jobTitle: 'Senior DS/ML Forward Deployed Engineer' });
+  expect(person).toMatchObject({ '@type': 'Person', name: 'Amin Kamali', url: 'https://aminkamali.com/', jobTitle: profile.role });
   expect(person.sameAs.map((u: string) => new URL(u).hostname)).toEqual(expect.arrayContaining(['scholar.google.com', 'dblp.org', 'github.com', 'www.linkedin.com']));
   expect(person.email).toBeUndefined();
   await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', 'https://aminkamali.com/');
   const meta = (p: string) => page.locator(`meta[property="${p}"], meta[name="${p}"]`).getAttribute('content');
-  expect(await meta('description')).toMatch(/^I am a machine learning engineer and researcher/);
+  expect(await meta('description')).toBe(profile.intro[0].replaceAll('**', ''));
   const card = (await meta('og:image'))!;
   expect(card).toMatch(/^https:\/\/aminkamali\.com\//);
   const { width, height } = await sharp(await (await request.get(new URL(card).pathname)).body()).metadata();
