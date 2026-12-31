@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
+import { showCard } from './cards';
 
 const load = (name: string) => JSON.parse(readFileSync(`src/content/${name}.json`, 'utf8'));
 const roles = load('experience'), older = load('older-papers').map((p: { id: string }) => p.id);
@@ -12,6 +13,7 @@ const open = async (page: Page, figure: string) => {
   await page.goto('/');
   await page.locator(`[data-figure=${figure}]`).scrollIntoViewIfNeeded();
   await page.locator(`[data-figure=${figure}][data-ready]`).waitFor();
+  await showCard(page, `[data-figure=${figure}]`);
 };
 
 test('plan selection: both views answer to the keyboard', async ({ page }) => {
@@ -41,8 +43,10 @@ test('join graph drives the query, the matrix and the cost model', async ({ page
   await expect(cast).toBeFocused();
   await expect(page.locator('#sq')).toContainText('t.id = ci.movie_id');
   await expect(page.locator('#emb .er')).toHaveCount(5);
+  await showCard(page, '#tree');
   await page.getByRole('button', { name: 'Convolve the tree' }).press('Enter');
   await expect(page.getByRole('button', { name: 'Move the filter' })).toBeVisible();
+  await showCard(page, '#graph');
   for (const t of await page.locator('#graph [aria-pressed=true]').evaluateAll((g) => g.map((x) => x.getAttribute('aria-label')!))) {
     await page.getByRole('button', { name: t, exact: true }).press('Space');
   }
@@ -76,6 +80,7 @@ test('vector and graph retrieval: each method, both sliders and the results swit
   await expect(page.locator('#r-database')).toContainText('0.834');
   await expect(page.locator('#r-paper')).toBeHidden();
   // the plan figure keeps its own buttons
+  await showCard(page, '#roq');
   await expect(page.getByRole('button', { name: 'Conservative cost' })).toHaveAttribute('aria-pressed', 'true');
 });
 
@@ -106,8 +111,10 @@ test.describe('by touch, on a phone', () => {
     await open(page, 'timeline');
     await page.locator('[data-figure=joingraph]').scrollIntoViewIfNeeded();
     await page.locator('[data-figure=joingraph][data-ready]').waitFor();
+    await showCard(page, '#roq');
     await page.getByRole('button', { name: 'Suboptimality risk' }).tap();
     await expect(page.locator('#pairs .pr')).toHaveCount(4);
+    await showCard(page, '#graph');
     await page.getByRole('button', { name: 'info_type' }).tap();
     await expect(page.locator('#sq')).toContainText('info_type');
     await page.locator(`#tl [data-e="${roles[0].id}"]`).tap();

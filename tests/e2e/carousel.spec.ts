@@ -51,11 +51,60 @@ for (const width of [360, 1280]) {
   });
 }
 
-test('moving to a control on another card with the keyboard shows that card', async ({ page }) => {
+test('after an arrow, the Tab key continues in the card it brought in', async ({ page }) => {
   await open(page);
-  await page.getByRole('button', { name: 'Conservative cost' }).focus();
+  const next = page.getByRole('button', { name: 'Next card' });
+  await next.focus();
+  await page.keyboard.press('Enter');
   await expect.poll(() => shown(page)).toBe(`${titles[1]}, fits`);
-  await expect(page.locator('#dn')).toHaveText('2 of 4');
+  await page.keyboard.press('Tab');
+  expect(await page.evaluate(() => [...document.querySelectorAll('.slide')].findIndex((s) => s.contains(document.activeElement)))).toBe(1);
+  await expect.poll(() => shown(page)).toBe(`${titles[1]}, fits`);
+});
+
+test('two quick presses move two cards', async ({ page }) => {
+  await open(page);
+  await page.locator('#dx').evaluate((b: HTMLElement) => { b.click(); b.click(); });
+  await expect.poll(() => shown(page)).toBe(`${titles[2]}, fits`);
+});
+
+test('an arrow keeps the focus when it reaches the last card', async ({ page }) => {
+  await open(page);
+  const next = page.getByRole('button', { name: 'Next card' });
+  for (const i of [2, 3, 4]) {
+    await next.press('Enter');
+    await expect(page.locator('#dn')).toHaveText(`${i} of 4`);
+  }
+  await expect(next).toBeDisabled();
+  await expect(next).toBeFocused();
+});
+
+test('a card the browser restored is the one the controls show', async ({ page }) => {
+  // stands in for a browser that puts the sideways position back before the scripts run
+  let release = () => {};
+  const held = new Promise<void>((r) => { release = r; });
+  await page.route('**/*.js', async (route) => { await held; await route.continue(); });
+  await page.goto('/', { waitUntil: 'commit' });
+  await page.waitForFunction(() => {
+    const deck = document.querySelector('#deck');
+    if (!deck || deck.scrollWidth < 3 * deck.clientWidth) return false;
+    deck.scrollLeft = deck.scrollWidth;
+    return deck.scrollLeft > 0;
+  });
+  await page.waitForTimeout(200); // its scroll event has passed by now
+  release();
+  await expect(page.locator('#dn')).toHaveText('4 of 4');
+  await expect.poll(() => shown(page)).toBe(`${titles[3]}, fits`);
+});
+
+test('pages without the carousel keep their menu, search and colour button', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto('/nowhere');
+  const before = await page.locator('html').getAttribute('data-mode');
+  await page.locator('#mode').click();
+  await expect(page.locator('html')).not.toHaveAttribute('data-mode', before!);
+  expect(errors).toEqual([]);
 });
 
 test.describe('without JavaScript', () => {
@@ -65,5 +114,7 @@ test.describe('without JavaScript', () => {
     await expect(page.locator('#deck h3')).toHaveText(titles);
     await expect(page.getByRole('button', { name: 'Next card' })).toBeHidden();
     await expect(page.locator('#deck')).toHaveCSS('overflow-x', 'auto');
+    // a mouse needs the scrollbar
+    await expect(page.locator('#deck')).toHaveCSS('scrollbar-width', 'auto');
   });
 });

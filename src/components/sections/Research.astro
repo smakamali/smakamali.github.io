@@ -28,7 +28,7 @@ const cards = ['Vector and graph retrieval for chatbots', 'Robust plan evaluatio
 ---
 <Section id="research" title="Research" sql="SELECT theme, figure FROM research;">
   <div class="rail js">
-    <button id="dp" aria-label="Previous card" disabled><span aria-hidden="true">←</span></button>
+    <button id="dp" aria-label="Previous card" aria-disabled="true"><span aria-hidden="true">←</span></button>
     <div class="dots" id="dd">{cards.map((name, i) => <button aria-label={name} aria-current={i === 0 ? 'true' : undefined}><i /></button>)}</div>
     <button id="dx" aria-label="Next card"><span aria-hidden="true">→</span></button>
     <span class="note" id="dn" aria-live="polite">1 of {cards.length}</span>
