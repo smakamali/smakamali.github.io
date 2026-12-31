@@ -20,9 +20,10 @@ if (list) {
     };
     requestAnimationFrame(step);
   };
-  const seen = new IntersectionObserver(([e]) => {
+  const seen = new IntersectionObserver((entries) => {
     clearTimeout(timer);
-    if (e.isIntersecting) timer = window.setTimeout(run, WAIT);
+    // several positions can arrive together; the last one is current
+    if (entries[entries.length - 1].isIntersecting) timer = window.setTimeout(run, WAIT);
   }, { threshold: 0.3 });
   seen.observe(list);
   addEventListener('beforeprint', () => show(1));

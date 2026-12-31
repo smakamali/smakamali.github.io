@@ -57,3 +57,19 @@ test.describe('without JavaScript', () => {
     await expect(page.locator(numbers).nth(1)).toHaveText(String(saved.citations));
   });
 });
+
+test('goes by the latest position when the browser reports several at once', async ({ page }) => {
+  await page.addInitScript(() => {
+    const Real = window.IntersectionObserver;
+    window.IntersectionObserver = class extends Real {
+      constructor(callback: IntersectionObserverCallback, options?: IntersectionObserverInit) {
+        // a busy page: "not visible yet" and the real position arrive together
+        super((entries, observer) => callback(entries.flatMap((e) => [{ target: e.target, isIntersecting: false } as unknown as IntersectionObserverEntry, e]), observer), options);
+      }
+    };
+  });
+  await page.goto('/');
+  await page.locator('#research .stats').scrollIntoViewIfNeeded();
+  const first = page.locator('#research [data-count]').first();
+  await expect(first).toHaveText((await first.getAttribute('data-count'))!);
+});
