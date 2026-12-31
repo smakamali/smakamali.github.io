@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import Section from '../Section.astro';
+import Thumb from '../Thumb.astro';
+
+const patents = (await getCollection('patents')).sort((a, b) => a.data.date.localeCompare(b.data.date));
+---
+<Section id="patents" title="Patents" sql="SELECT title, status FROM patents ORDER BY date;">
+  <div id="pats">
+    {patents.map(({ id, data: p }) => (
+      <article class="pub" id={id}>
+        <div class="yr">{p.date.slice(0, 4)}<small>{p.status}</small></div>
+        <div>
+          <h3>{p.title}</h3>
+          <p class="ven">{p.detail}</p>
+          <div class="act">
+            <a href={p.link.url} aria-label={`${p.link.label}: ${p.title}`}>{p.link.label}</a>
+            <button class="js" aria-expanded="false" aria-controls={`${id}-abs`}>Abstract</button>
+          </div>
+          <div class="more abs" id={`${id}-abs`} hidden>{p.abstract}</div>
+        </div>
+        <Thumb id={id} />
+      </article>
+    ))}
+  </div>
+</Section>

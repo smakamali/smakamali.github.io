@@ -1,0 +1,24 @@
+---
+import ProfileLinks from '../components/ProfileLinks.astro';
+import Section from '../components/Section.astro';
+import Blog from '../components/sections/Blog.astro';
+import Education from '../components/sections/Education.astro';
+import Experience from '../components/sections/Experience.astro';
+import Hero from '../components/sections/Hero.astro';
+import Patents from '../components/sections/Patents.astro';
+import Projects from '../components/sections/Projects.astro';
+import Publications from '../components/sections/Publications.astro';
+import Research from '../components/sections/Research.astro';
+import Base from '../layouts/Base.astro';
+---
+<Base>
+  <Hero />
+  <Experience />
+  <Research />
+  <Publications />
+  <Patents />
+  <Projects />
+  <Education />
+  <Blog />
+  <Section id="contact" title="Contact" sql="SELECT email, profiles FROM contact;"><ProfileLinks emailFirst /></Section>
+</Base>

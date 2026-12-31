@@ -1,0 +1,154 @@
+[
+  {
+    "id": "ghanadian2026enhancing",
+    "type": "preprint",
+    "year": 2026,
+    "sort": 202602,
+    "title": "Enhancing Scientific Literature Chatbots with Retrieval-Augmented Generation: A Performance Evaluation of Vector and Graph-Based Systems",
+    "authors": "Ghanadian, H., Kamali, A., & Tekieh, M. H.",
+    "venue": "arXiv:2602.17856",
+    "links": [
+      {
+        "label": "arXiv",
+        "url": "https://arxiv.org/abs/2602.17856"
+      },
+      {
+        "label": "PDF",
+        "url": "https://arxiv.org/pdf/2602.17856"
+      }
+    ],
+    "abstract": "This paper investigates the enhancement of scientific literature chatbots through retrieval-augmented generation (RAG), with a focus on evaluating vector- and graph-based retrieval systems. The proposed chatbot leverages both structured (graph) and unstructured (vector) databases to access scientific articles and gray literature, enabling efficient triage of sources according to research objectives. To systematically assess performance, we examine two use-case scenarios: retrieval from a single uploaded document and retrieval from a large-scale corpus. Benchmark test sets were generated using a GPT model, with selected outputs annotated for evaluation. The comparative analysis emphasizes retrieval accuracy and response relevance, providing insight into the strengths and limitations of each approach. The findings demonstrate the potential of hybrid RAG systems to improve accessibility to scientific knowledge and to support evidence-based decision making.",
+    "bibtex": "@misc{ghanadian2026enhancing,\n  title = {{Enhancing Scientific Literature Chatbots with Retrieval-Augmented Generation: A Performance Evaluation of Vector and Graph-Based Systems}},\n  author = {Ghanadian, Hamideh and Kamali, Amin and Tekieh, Mohammad Hossein},\n  year = {2026},\n  eprint = {2602.17856},\n  archivePrefix = {arXiv}\n}"
+  },
+  {
+    "id": "kamali2025robust",
+    "type": "journal",
+    "year": 2025,
+    "sort": 202505,
+    "title": "Robust Plan Evaluation based on Approximate Probabilistic Machine Learning",
+    "authors": "Kamali, A., Kantere, V., Zuzarte, C., & Corvinelli, V.",
+    "venue": "Proceedings of the VLDB Endowment, 18(8), 2626–2638",
+    "links": [
+      {
+        "label": "PDF",
+        "url": "https://www.vldb.org/pvldb/vol18/p2626-kamali.pdf"
+      },
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.14778/3742728.3742753"
+      }
+    ],
+    "abstract": "Query optimizers in RDBMSs search for execution plans expected to be optimal for given queries. They use parameter estimates, often inaccurate, and make assumptions that may not hold in practice. Consequently, they may select plans that are suboptimal at runtime, if estimates and assumptions are not valid. Therefore, they do not sufficiently support robust query optimization. Using ML to improve data systems has shown promising results for query optimization. Inspired by this, we propose Robust Query Optimizer, (Roq), a holistic framework based on a risk-aware learning approach. Roq includes a novel formalization of the notion of robustness in the context of query optimization and a principled approach for its quantification and measurement based on approximate probabilistic ML. It also includes novel strategies and algorithms for query plan evaluation and selection. Roq includes a novel learned cost model that is designed to predict the cost of query execution and the associated risks and performs query optimization accordingly. We demonstrate that Roq provides significant improvements in robust query optimization compared with the state-of-the-art.",
+    "bibtex": "@article{kamali2025robust,\n  title = {{Robust Plan Evaluation based on Approximate Probabilistic Machine Learning}},\n  author = {Kamali, Amin and Kantere, Verena and Zuzarte, Calisto and Corvinelli, Vincent},\n  year = {2025},\n  journal = {Proceedings of the VLDB Endowment},\n  volume = {18},\n  number = {8},\n  pages = {2626--2638},\n  doi = {10.14778/3742728.3742753}\n}"
+  },
+  {
+    "id": "liu2024novel",
+    "type": "conference",
+    "year": 2024,
+    "sort": 202412,
+    "title": "A novel framework for join order selection based on reinforcement and representation learning",
+    "authors": "Liu, C., Kamali, A., Kantere, V., Zuzarte, C., & Corvinelli, V.",
+    "venue": "2024 IEEE International Conference on Big Data (BigData), 8757–8761",
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.1109/BigData62323.2024.10825394"
+      }
+    ],
+    "abstract": "Join order selection is a sub-field of query optimization that aims to find the optimal join order for an SQL query with the minimum cost. The challenge lies in the exponentially growing search space as the number of tables increases, making exhaustive enumeration impractical. Traditional optimizers use static heuristics to prune the search space, but they often fail to adapt to changes or improve based on feedback from the DBMS. Recent research addresses these limitations with Deep Reinforcement Learning (DRL), allowing models to use feedback to dynamically search for better join orders and enhance performance over time. Existing research primarily focuses on capturing join order sequences and their representations at various levels, with limited comparative analysis of reinforcement learning methods. In this paper, we propose a novel framework, which integrates Graph Neural Networks (GNN), Tree-structured Long Short-Term Memory (Tree-LSTM), and dueling-DQN. We conduct a series of experiments to demonstrate the potential for improvement in DRL methods.",
+    "bibtex": "@inproceedings{liu2024novel,\n  title = {{A novel framework for join order selection based on reinforcement and representation learning}},\n  author = {Liu, Chang and Kamali, Amin and Kantere, Verena and Zuzarte, Calisto and Corvinelli, Vincent},\n  year = {2024},\n  booktitle = {2024 IEEE International Conference on Big Data (BigData)},\n  pages = {8757--8761},\n  doi = {10.1109/BigData62323.2024.10825394}\n}"
+  },
+  {
+    "id": "chang2024novel",
+    "type": "conference",
+    "year": 2024,
+    "sort": 202408,
+    "title": "A Novel Technique for Query Plan Representation Based on Graph Neural Nets",
+    "authors": "Chang, B., Kamali, A., & Kantere, V.",
+    "venue": "In R. Wrembel, S. Chiusano, G. Kotsis, A. M. Tjoa, & I. Khalil (Eds.), Big Data Analytics and Knowledge Discovery (pp. 299–314). Springer Nature Switzerland",
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.1007/978-3-031-68323-7_25"
+      }
+    ],
+    "abstract": "Learning representations for query plans play a pivotal role in machine learning-based query optimizers of database management systems. To this end, particular model architectures are proposed in the literature to transform the tree-structured query plans into representations with formats learnable by downstream machine learning models However, existing research rarely compares and analyzes the query plan representation capabilities of these tree models and their direct impact on the performance of the overall optimizer. To address this problem, we perform a comparative study to explore the effect of using different state-of-the-art tree models on the optimizer’s cost estimation and plan selection performance in relatively complex workloads. Additionally, we explore the possibility of using graph neural networks (GNNs) in the query plan representation task. We propose a novel tree model BiGG employing Bidirectional GNN aggregated by Gated recurrent units (GRUs) and demonstrate experimentally that BiGG provides significant improvements to cost estimation tasks and relatively excellent plan selection performance compared to the state-of-the-art tree models.",
+    "bibtex": "@inproceedings{chang2024novel,\n  title = {{A Novel Technique for Query Plan Representation Based on Graph Neural Nets}},\n  author = {Chang, Baoming and Kamali, Amin and Kantere, Verena},\n  year = {2024},\n  booktitle = {Big Data Analytics and Knowledge Discovery},\n  pages = {299--314},\n  doi = {10.1007/978-3-031-68323-7_25}\n}"
+  },
+  {
+    "id": "kamali2024robopt",
+    "type": "conference",
+    "year": 2024,
+    "sort": 202406,
+    "title": "RobOpt: A Tool for Robust Workload Optimization Based on Uncertainty-Aware Machine Learning",
+    "authors": "Kamali, A., Kantere, V., Zuzarte, C., & Corvinelli, V.",
+    "venue": "Companion of the 2024 International Conference on Management of Data, SIGMOD/PODS ’24, 468–471",
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.1145/3626246.3654755"
+      }
+    ],
+    "abstract": "Relational database management systems (RDBMSs) employ query optimizers to search for execution plans deemed optimal for specific queries. Classical optimizers rely on inaccurate parameter estimates and assumptions that may not hold true in real-world scenarios. Consequently, suboptimal execution plans may be chosen, leading to poor query execution performance. Recent proposals of learned query optimizers that leverage Machine Learning suffer also from the selection of suboptimal plans. In order to fill this gap, we have created Robust Workload Optimization (RobOpt), a prototype tool that facilitates robust execution of a query workload in RDBMSs. It implements a novel technique that takes workload logs as input, generates training samples, and trains a risk-aware learned cost model. It optimizes risk-aware plan selection strategies to achieve a desired level of runtime performance and robustness. In addition, it analyzes a workload according to its training samples and determines an optimal plan selection strategy either at the workload or query level. Ultimately, it enables the robust execution of any workload by determining an optimal plan selection strategy per query. RobOpt can work on top of any RDBMS.",
+    "bibtex": "@inproceedings{kamali2024robopt,\n  title = {{RobOpt: A Tool for Robust Workload Optimization Based on Uncertainty-Aware Machine Learning}},\n  author = {Kamali, Amin and Kantere, Verena and Zuzarte, Calisto and Corvinelli, Vincent},\n  year = {2024},\n  booktitle = {Companion of the 2024 International Conference on Management of Data},\n  pages = {468--471},\n  doi = {10.1145/3626246.3654755}\n}"
+  },
+  {
+    "id": "kamali2024robust",
+    "type": "conference",
+    "year": 2024,
+    "sort": 202405,
+    "title": "Robust Query Optimization in the Era of Machine Learning: State-of-the-Art and Future Directions",
+    "authors": "Kamali, A., Kantere, V., & Zuzarte, C.",
+    "venue": "2024 IEEE 40th International Conference on Data Engineering (ICDE), 5371–5375",
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.1109/ICDE60146.2024.00408"
+      }
+    ],
+    "abstract": "Query optimizers are an essential component of database management systems (DBMSs) as they search for an execution plan that is expected to be optimal for a given query. However, they commonly use parameter estimates that are often inaccurate and make assumptions that may not hold in practice. Consequently, the optimizer may select sub-optimal execution plans at runtime, when these estimates and assumptions are not valid, which may result in poor query performance. Therefore, query optimizers do not adequately support the robustness of the database system. In this tutorial, we explore the notion of robustness in the context of query optimization, as well as how it is evaluated or even further supported. Firstly, we provide a comprehensive definition for the notion of robustness in this context that accounts for risks associated with execution plans and inaccurate parameter estimates as well as the limitations of the cost models. Next, we review the approaches proposed in the literature to address the issue of robustness, including techniques that rely on query re-optimization, discovering parameters, quantifying robustness, as well as recent techniques that employ machine learning. We focus on comparing traditional cost-model-based methods with modern ML-based techniques in terms of their ability to tackle the challenge of robustness in query optimization. Finally, we discuss the limitations and gaps in the current literature and provide some recommendations for future research directions.",
+    "bibtex": "@inproceedings{kamali2024robust,\n  title = {{Robust Query Optimization in the Era of Machine Learning: State-of-the-Art and Future Directions}},\n  author = {Kamali, Amin and Kantere, Verena and Zuzarte, Calisto},\n  year = {2024},\n  booktitle = {2024 IEEE 40th International Conference on Data Engineering (ICDE)},\n  pages = {5371--5375},\n  doi = {10.1109/ICDE60146.2024.00408}\n}"
+  },
+  {
+    "id": "kamali2024roq",
+    "type": "preprint",
+    "year": 2024,
+    "sort": 202401,
+    "title": "Roq: Robust Query Optimization Based on a Risk-aware Learned Cost Model",
+    "authors": "Kamali, A., Kantere, V., Zuzarte, C., & Corvinelli, V.",
+    "venue": "arXiv:2401.15210",
+    "links": [
+      {
+        "label": "arXiv",
+        "url": "https://arxiv.org/abs/2401.15210"
+      },
+      {
+        "label": "PDF",
+        "url": "https://arxiv.org/pdf/2401.15210"
+      },
+      {
+        "label": "Code",
+        "url": "https://github.com/smakamali/robust_plan_eval"
+      }
+    ],
+    "abstract": "Query optimizers in relational database management systems (RDBMSs) search for execution plans expected to be optimal for a given queries. They use parameter estimates, often inaccurate, and make assumptions that may not hold in practice. Consequently, they may select execution plans that are suboptimal at runtime, when these estimates and assumptions are not valid, which may result in poor query performance. Therefore, query optimizers do not sufficiently support robust query optimization. Recent years have seen a surge of interest in using machine learning (ML) to improve efficiency of data systems and reduce their maintenance overheads, with promising results obtained in the area of query optimization in particular. In this paper, inspired by these advancements, and based on several years of experience of IBM Db2 in this journey, we propose Robust Optimization of Queries, (Roq), a holistic framework that enables robust query optimization based on a risk-aware learning approach. Roq includes a novel formalization of the notion of robustness in the context of query optimization and a principled approach for its quantification and measurement based on approximate probabilistic ML. It also includes novel strategies and algorithms for query plan evaluation and selection. Roq also includes a novel learned cost model that is designed to predict query execution cost and the associated risks and performs query optimization accordingly. We demonstrate experimentally that Roq provides significant improvements to robust query optimization compared to the state-of-the-art.",
+    "bibtex": "@misc{kamali2024roq,\n  title = {{Roq: Robust Query Optimization Based on a Risk-aware Learned Cost Model}},\n  author = {Kamali, Amin and Kantere, Verena and Zuzarte, Calisto and Corvinelli, Vincent},\n  year = {2024},\n  eprint = {2401.15210},\n  archivePrefix = {arXiv}\n}"
+  },
+  {
+    "id": "wang2023hybrid",
+    "type": "conference",
+    "year": 2023,
+    "sort": 202309,
+    "title": "A Hybrid Cost Model for Evaluating Query Execution Plans",
+    "authors": "Wang, N., Kamali, A., Kantere, V., Zuzarte, C., Corvinelli, V., Frendo, B., & Donoghue, S.",
+    "venue": "2023 IEEE Sixth International Conference on Artificial Intelligence and Knowledge Engineering (AIKE), 133–138",
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.1109/AIKE59827.2023.00030"
+      }
+    ],
+    "abstract": "Query optimization aims to select a query execution plan among all query paths for a given query. The query optimization of traditional relational database management systems (RDBMSs) relies on the estimation of the cost of the alternative query plans in the query plan search space provided by a cost model. The classic cost model (CCM) may lead the optimizer to choose query plans with poor execution time due to inaccurate cardinality estimations and simplifying assumptions [7, 8, 14]. A learned cost model (LCM) based on machine learning does not rely on such estimations and learns the cost from runtime [5, 10, 11]. While learned cost models are shown to improve the average performance, they may not guarantee that optimal performance would be consistently achieved. In addition, the query plans generated using the LCM may not necessarily outperform the query plans generated with the CCM. In this paper, we propose a hybrid approach to solve this problem by striking a balance between the LCM and the CCM. The hybrid model uses the LCM when it is expected to be reliable in selecting a good plan and falls back to the CCM otherwise. The evaluation results of the hybrid model demonstrate promising performance, indicating potential for successful use in future applications.",
+    "bibtex": "@inproceedings{wang2023hybrid,\n  title = {{A Hybrid Cost Model for Evaluating Query Execution Plans}},\n  author = {Wang, Ning and Kamali, Amin and Kantere, Verena and Zuzarte, Calisto and Corvinelli, Vincent and Frendo, Brandon and Donoghue, Steve},\n  year = {2023},\n  booktitle = {2023 IEEE Sixth International Conference on Artificial Intelligence and Knowledge Engineering (AIKE)},\n  pages = {133--138},\n  doi = {10.1109/AIKE59827.2023.00030}\n}"
+  }
+]

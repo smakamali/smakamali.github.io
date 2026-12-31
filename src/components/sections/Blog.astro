@@ -1,0 +1,16 @@
+---
+import { getCollection } from 'astro:content';
+import Section from '../Section.astro';
+const posts = (await getCollection('posts')).sort((a, b) => b.data.date.localeCompare(a.data.date)).slice(0, 6);
+---
+<Section id="blog" title="Blog" sql="SELECT title, published FROM posts ORDER BY published DESC;">
+  <div class="cards">
+    {posts.map(({ data: p }) => (
+      <article class="card post">
+        {p.image && <img src={p.image} width="640" height="360" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />}
+        <h3><a href={p.url}>{p.title}</a></h3>
+        <p>{p.byline}</p>
+      </article>
+    ))}
+  </div>
+</Section>

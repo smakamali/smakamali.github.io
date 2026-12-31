@@ -1,0 +1,50 @@
+[
+  {
+    "id": "join-cardinality",
+    "title": "Learned join cardinality estimation using a join graph representation",
+    "status": "Granted",
+    "detail": "US 12,287,788 B2, granted April 29, 2025",
+    "date": "2025-04-29",
+    "link": {
+      "label": "Download",
+      "url": "/wp-content/uploads/2026/12/US12287788B2.pdf"
+    },
+    "abstract": "Aspects of the invention include techniques for providing a learned join cardinality estimation using a join graph representation. A non-limiting example method includes building a join cardinality estimation model. The model can be built by generating a training query having a known join cardinality, generating an adjacency matrix encoding a join graph of the training query, encoding one side of a diagonal axis of the adjacency matrix, and training the join cardinality estimation model using the encoded adjacency matrix and the known join cardinality. The method includes performing an inference using the join cardinality estimation model. The inference includes a predicted join cardinality for a query. The method includes executing a query execution plan for the query using the predicted join cardinality."
+  },
+  {
+    "id": "plan-selection",
+    "title": "Robust query execution plan selection using machine learning with predictive uncertainties",
+    "status": "Granted",
+    "detail": "US 12,306,833 B2, granted May 20, 2025",
+    "date": "2025-05-20",
+    "link": {
+      "label": "Download",
+      "url": "/wp-content/uploads/2025/08/US12306833B2.pdf"
+    },
+    "abstract": "Aspects of the invention include techniques for robust query execution plan selection. A non-limiting example method includes training a model to estimate, for an input including a query and one or more plans, an execution time for each plan and a respective uncertainty of the execution time. A new query and a search space including a plurality of candidate plans are input to the model. Given an estimated distribution for the execution time of each candidate plan, a suboptimality risk is computed for each candidate plan. A plan of the plurality of candidate plans is selected according to a plan selection policy. The plan selection policy includes at least one of: selecting a plan by assuming that plans have higher costs proportional to an estimated standard deviation of their respective uncertainty; and selecting a plan with minimum risk using model uncertainty, data uncertainty, or a total uncertainty."
+  },
+  {
+    "id": "hybrid-cost-model",
+    "title": "Hybrid cost model for evaluating query execution plans",
+    "status": "Granted",
+    "detail": "US 12,475,121 B2, granted November 18, 2025",
+    "date": "2025-11-18",
+    "link": {
+      "label": "Download",
+      "url": "/wp-content/uploads/2026/12/12475121B2.pdf"
+    },
+    "abstract": "Aspects of the disclosure include hybrid cost model-based techniques for evaluating query execution plans. A non-limiting example method includes inputting, to a plurality of base cost models including one or more learned cost models and a classic cost model, a query and a search space including a plurality of candidate query execution plans. Each base cost model outputs a predicted execution time or cost for each plan of the plurality of candidate query execution plans and a real execution time for each plan is determined. The method includes generating a training label including the query and a model of the base cost models having a highest correlation between the predicted and real execution times and training a query classifier on training data including the training label to predict which base cost model of the plurality of base cost models is a most suitable cost model for planning a given query."
+  },
+  {
+    "id": "prediction-ensembling",
+    "title": "Prediction-guided ensembling for machine learning models",
+    "status": "Pending",
+    "detail": "US 2026/0105383 A1, published April 16, 2026, pending",
+    "date": "2026-04-16",
+    "link": {
+      "label": "External Link",
+      "url": "https://patents.google.com/patent/US20260105383A1/"
+    },
+    "abstract": "An approach is provided for prediction-guided machine learning model ensembling. Label groupings within an output range of a base machine learning model are determined. Accuracies of the base model across the label groupings are evaluated. One or more of the label groupings are identified whose respective evaluated accuracy does not satisfy end user-defined criteria. Using a reduced training set, a specialized machine learning model for a given label grouping included in the identified one or more label groupings is trained. A majority of samples of the reduced training set are from the given label grouping. During inference, it is determined that an initial prediction by the base model is within an output range specified by the given label grouping. A weighting for an ensembling using the base model and the specialized model is determined. Using the ensembling, the initial prediction is refined to generate a final prediction."
+  }
+]

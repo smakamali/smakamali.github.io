@@ -1,0 +1,100 @@
+[
+  {
+    "id": "tiger-analytics",
+    "role": "Senior DS/ML Forward Deployed Engineer",
+    "company": "Tiger Analytics",
+    "start": "2026-04",
+    "end": null,
+    "dates": "Apr 2026 – Present",
+    "bullets": [
+      "Serving as a **Senior Data Science/Machine Learning Forward Deployed Engineer** at Tiger Analytics, developing large-scale e-commerce **recommendation systems** supporting **GAP Inc.** brands.",
+      "Designing and productionizing scalable ML data pipelines and recommendation features using **Azure Databricks**, **GCP**, **distributed processing frameworks**, **Cosmos DB**, and **feature stores**.",
+      "Deploying and maintaining **production-grade** recommender services on **Azure Kubernetes Service (AKS)** through automated **CI/CD** pipelines in a **high-frequency release** environment.",
+      "Collaborating with cross-functional ML engineering, data science, and platform teams to deliver scalable, **low latency recommendation capabilities** for **enterprise e-commerce** platforms."
+    ]
+  },
+  {
+    "id": "health-canada",
+    "role": "Lead Data Scientist",
+    "company": "Health Canada",
+    "start": "2024-05",
+    "end": "2026-04",
+    "dates": "May 2024 – Apr 2026",
+    "bullets": [
+      "Architected **forecasting** models and platforms for **expenditure prediction** at the Oral Health Branch",
+      "Designed, developed, and deployed AI solutions leveraging **Azure AI, Azure AI Foundry, and Azure ML** for predictive analytics, workflow automation, and information retrieval, integrating CI/CD pipelines, model versioning, and monitoring for MLOps best practices",
+      "**Deployed AI Systems** to production based on **Azure ML** and **MS Fabric** aiming for scalability and reliability.",
+      "Built and optimized **Retrieval-Augmented Generation (RAG)** pipelines integrating **ChromaDB**, **Neo4j**, **Nebula** and **knowledge graph** indices for domain-specific Q&A and enterprise search applications.",
+      "**Fine-tuned** and optimized **LLMs** for both real-time and batch inference workloads.",
+      "Designed and deployed **copilot-style intelligent agents** to **automate workflows**, deliver context-aware recommendations, and enhance team productivity.",
+      "Implemented and **fine-tuned large language models**, neural networks, and **agentic AI** architectures for enterprise-grade use cases.",
+      "Developed and maintained **ETL workflows** using **Azure Data Factory** and **PySpark** for data ingestion, transformation, and integration into production systems.",
+      "Integrated **RESTful APIs** for data ingestion, model deployment, and orchestration of AI services, based on a microservices architecture for real-time model serving.",
+      "Authored **technical documentation**, architecture diagrams, and operational best practices for AI deployments."
+    ]
+  },
+  {
+    "id": "gradhub",
+    "role": "Co-founder",
+    "company": "GradHub.ai",
+    "start": "2024-01",
+    "end": "2026-12",
+    "dates": "Jan 2024 – Dec 2026",
+    "bullets": [
+      "Founded and led the development of GradHub.ai, a platform connecting graduate students with research supervisors, from concept to production.",
+      "Defined and validated the business model, go-to-market strategy, and product roadmap, including competitive analysis and user research.",
+      "Architected and developed the system’s database backend using **PostgreSQL** and **Python**, implementing scalable **microservices** for platform’s **AI functionalities**.",
+      "Designed and deployed **AI-powered** services for document **parsing**, entity **matching**, and intelligent **search** using **LLMs**, **embeddings**, and **semantic search** pipelines.",
+      "Leveraged **AWS cloud services (SageMaker, Lambda, Kinesis, S3)** for model training, deployment, and serverless application workflows.",
+      "Built and optimized data ingestion and transformation pipelines using **PySpark** for scalable processing of academic and research data.",
+      "Implemented **MLOps** best practices including model versioning, **CI/CD** for ML pipelines, and automated **monitoring** in AWS.",
+      "Collaborated with a small cross-functional founding team to integrate AI services into the web application, ensuring **performance**, **scalability**, and **security**."
+    ]
+  },
+  {
+    "id": "ibm-research-lead",
+    "role": "Machine Learning Research Lead (Database Systems)",
+    "company": "IBM",
+    "start": "2021-01",
+    "end": "2023-07",
+    "dates": "Jan 2021 – Jul 2023",
+    "bullets": [
+      "Led a **research** collaboration between IBM Db2 and University of Ottawa on applying ML to query optimization",
+      "Integrated **RESTful APIs** for data ingestion, model deployment, and orchestration of AI services.",
+      "Applied **reinforcement learning**, **supervised**, and **unsupervised** **learning** techniques to address complex analytical problems.",
+      "Ensured seamless integration of AI models into business applications via **Watson Orchestrate**.",
+      "Monitored and optimized AI models for **scalability**, **latency**, and **reliability** in production",
+      "Developed **probabilistic ML** approaches to predict risks and **uncertainties in query execution plans**",
+      "Developed **deep learning architectures** for graph-structured data using **Transformer**-based **GNNs** based on **PyTorch** and **PyG**"
+    ]
+  },
+  {
+    "id": "ibm-data-scientist",
+    "role": "Data Scientist",
+    "company": "IBM",
+    "start": "2018-10",
+    "end": "2020-12",
+    "dates": "Oct 2018 – Dec 2020",
+    "bullets": [
+      "Delivered ML-driven techniques for query **cardinality estimation** within **IBM Db2** using **Watson ML** model integration.",
+      "Designed and deployed **neural network**-based cost models for distributed RDBMS optimization.",
+      "Optimized various modeling techniques for **accuracy**, **complexity**, and **inference time**",
+      "Contributed to **AI-driven workload management** research and implementation."
+    ]
+  },
+  {
+    "id": "ibm-analyst",
+    "role": "Digital Transformation Analyst/ Business Intelligence Developer",
+    "company": "IBM",
+    "start": "2014-01",
+    "end": "2018-09",
+    "dates": "Jan 2014 – Sep 2018",
+    "bullets": [
+      "Led **BI modernization** projects, combining **descriptive and predictive analytics**.",
+      "Conducted **AI/ML feasibility studies** on query optimization techniques for enterprise databases.",
+      "Collaborated on database performance management initiatives integrating **machine learning** techniques",
+      "Developed Business Intelligence via **IBM Cognos Analytics** and **IBM Watson Analytics**",
+      "Implemented **DataStage ETL** pipelines for preparing training datasets from multi-source enterprise data."
+    ]
+  }
+]

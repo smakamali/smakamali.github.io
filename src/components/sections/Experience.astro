@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import { bold, plain } from '../../lib/text';
+import { buildTimeline, drawDetail, drawTimeline, type Content } from '../../lib/timeline';
+import Section from '../Section.astro';
+
+const flat = async (name: 'experience' | 'education' | 'publications' | 'olderPapers' | 'patents') =>
+  (await getCollection(name)).map((e) => ({ id: e.id, ...e.data }));
+const roles = (await getCollection('experience')).sort((a, b) => b.data.start.localeCompare(a.data.start));
+const timeline = buildTimeline({
+  experience: await flat('experience'), education: await flat('education'), publications: await flat('publications'),
+  olderPapers: await flat('olderPapers'), patents: await flat('patents'),
+} as unknown as Content, new Date());
+const first = roles[0].id;
+const json = JSON.stringify(timeline).replace(/</g, '\\u003c');
+---
+<Section id="experience" title="Experience" sql="SELECT role, company FROM experience ORDER BY start_date DESC;">
+  <figure class="fig tl" data-figure="timeline" data-first={first}>
+    <div id="tl" style={`--years:${timeline.to - timeline.from}`} role="group" aria-label="Career timeline. Select a role, paper or patent to see what it is." set:html={drawTimeline(timeline, first, 894)} />
+    <p class="say" id="ts" aria-live="polite" set:html={drawDetail(timeline.items[first])} />
+    <script is:inline type="application/json" id="timeline-data" set:html={json} />
+  </figure>
+  <div class="rh js"><button id="allr" aria-expanded="false">Open all roles</button></div>
+  {roles.map(({ id, data }, i) => (
+    <details class="role" id={id} open={i === 0}>
+      <summary><span class="dt">{data.dates}</span><span><h3>{plain(data.role)}</h3><span class="co">{data.company}</span></span></summary>
+      <ul>{data.bullets.map((b) => <li set:html={bold(b)} />)}</ul>
+    </details>
+  ))}
+</Section>

@@ -1,0 +1,14 @@
+---
+import { esc } from '../lib/text';
+/** `sql` is the query line under the heading; its keywords are coloured. */
+interface Props { id: string; title: string; sql?: string }
+const { id, title, sql } = Astro.props;
+const line = sql && esc(sql).replace(/\b(SELECT|FROM|WHERE|ORDER BY|DESC|ASC)\b/g, '<b>$1</b>');
+---
+<section id={id} aria-labelledby={`${id}-title`}>
+  <div class="w">
+    <h2 id={`${id}-title`}>{title}</h2>
+    {line && <p class="sql" set:html={line} />}
+    <slot />
+  </div>
+</section>

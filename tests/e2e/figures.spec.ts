@@ -1,0 +1,96 @@
+import { readFileSync } from 'node:fs';
+import { expect, test, type Page } from '@playwright/test';
+
+const count = (...names: string[]) => names.reduce((n, f) => n + JSON.parse(readFileSync(`src/content/${f}.json`, 'utf8')).filter((x: { id: string }) => x.id !== 'bsc').length, 0);
+
+/** figures load their script when they come near the screen */
+const open = async (page: Page, figure: string) => {
+  await page.goto('/');
+  await page.locator(`[data-figure=${figure}]`).scrollIntoViewIfNeeded();
+  await page.locator(`[data-figure=${figure}][data-ready]`).waitFor();
+};
+
+test('plan selection: both views answer to the keyboard', async ({ page }) => {
+  await open(page, 'roq');
+  const say = page.locator('#ps');
+  await expect(say).toContainText('Plan B wins');
+  const weight = page.getByRole('slider', { name: /Weight given to risk/ });
+  await weight.focus();
+  await page.keyboard.press('Home');
+  await expect(say).toContainText('Plan A wins because it has the lowest cost');
+  await page.getByRole('button', { name: 'Suboptimality risk' }).press('Enter');
+  await expect(weight).toBeHidden();
+  await expect(page.locator('#pairs .pr')).toHaveCount(4);
+  await page.getByRole('button', { name: 'Examine Plan A' }).press('Space');
+  await expect(page.locator('#pairs')).toContainText('the risk of choosing Plan A');
+  await expect(page.getByRole('button', { name: 'Examine Plan A' })).toBeFocused();
+  await page.getByRole('slider', { name: /Uncertainty of Plan A/ }).press('Home');
+  await expect(say).toContainText('now certain enough');
+});
+
+test('join graph drives the query, the matrix and the cost model', async ({ page }) => {
+  await open(page, 'joingraph');
+  const cast = page.getByRole('button', { name: 'cast_info' });
+  await expect(page.locator('#sq')).not.toContainText('cast_info');
+  await cast.press('Enter');
+  await expect(cast).toHaveAttribute('aria-pressed', 'true');
+  await expect(cast).toBeFocused();
+  await expect(page.locator('#sq')).toContainText('t.id = ci.movie_id');
+  await expect(page.locator('#emb .er')).toHaveCount(5);
+  await page.getByRole('button', { name: 'Convolve the tree' }).press('Enter');
+  await expect(page.getByRole('button', { name: 'Move the filter' })).toBeVisible();
+  for (const t of await page.locator('#graph [aria-pressed=true]').evaluateAll((g) => g.map((x) => x.getAttribute('aria-label')!))) {
+    await page.getByRole('button', { name: t, exact: true }).press('Space');
+  }
+  await expect(page.locator('#sq')).toHaveText('Select a table to start a query.');
+  await expect(page.locator('#emb')).toHaveText('Select a table in the join graph.');
+  await expect(page.locator('#tree > *')).toHaveCount(0);
+});
+
+test('every timeline item names itself and links to the right place', async ({ page }) => {
+  await open(page, 'timeline');
+  const keys = await page.locator('#tl [data-e]').evaluateAll((b) => b.map((x) => (x as HTMLElement).dataset.e!));
+  expect(keys).toHaveLength(count('experience', 'education', 'publications', 'older-papers', 'patents'));
+  // big enough to press, and never overlapping (WCAG 2.2 target size)
+  const boxes = await page.locator('#tl .mk').evaluateAll((b) => b.map((x) => x.getBoundingClientRect().toJSON()));
+  for (const [i, a] of boxes.entries()) {
+    expect(Math.min(a.width, a.height)).toBeGreaterThanOrEqual(24);
+    for (const b of boxes.slice(i + 1)) expect(a.x + 23.5 > b.x && b.x + 23.5 > a.x && a.y + 23.5 > b.y && b.y + 23.5 > a.y).toBe(false);
+  }
+  for (const k of keys) {
+    const item = page.locator(`#tl [data-e="${k}"]`);
+    await item.press('Enter');
+    await expect(item).toBeFocused();
+    expect(await item.getAttribute('aria-label')).toBeTruthy();
+    const href = (await page.locator('#ts a').getAttribute('href'))!;
+    if (k.startsWith('msc-')) expect(href).toMatch(/^https:\/\/(doi\.org|www\.mirlabs\.org)\//);
+    else await expect(page.locator(href)).toHaveCount(1);
+  }
+});
+
+test.describe('by touch, on a phone', () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 360, height: 740 } });
+  test('figures respond to taps', async ({ page }) => {
+    await open(page, 'timeline');
+    await page.locator('[data-figure=joingraph]').scrollIntoViewIfNeeded();
+    await page.locator('[data-figure=joingraph][data-ready]').waitFor();
+    await page.getByRole('button', { name: 'Suboptimality risk' }).tap();
+    await expect(page.locator('#pairs .pr')).toHaveCount(4);
+    await page.getByRole('button', { name: 'info_type' }).tap();
+    await expect(page.locator('#sq')).toContainText('info_type');
+    await page.locator('#tl [data-e="gradhub"]').tap();
+    await expect(page.locator('#ts')).toContainText('GradHub.ai, Jan 2024 – Dec 2026');
+  });
+});
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+  test('each figure still shows a picture and its caption', async ({ page }) => {
+    await page.goto('/');
+    for (const id of ['#roq', '#graph', '#tree', '#out']) expect(await page.locator(`${id} > *`).count(), id).toBeGreaterThan(4);
+    await expect(page.locator('#tl .rl')).toHaveCount(count('experience', 'education'));
+    await expect(page.locator('#sq')).toContainText('SELECT COUNT(*)');
+    await expect(page.locator('#pc')).toContainText('Illustrative numbers');
+    await expect(page.getByRole('slider')).toHaveCount(0);
+  });
+});

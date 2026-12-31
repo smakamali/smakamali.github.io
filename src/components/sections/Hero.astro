@@ -1,0 +1,22 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../../assets/portrait.jpg';
+import profile from '../../content/profile.json';
+import { bold } from '../../lib/text';
+import ProfileLinks from '../ProfileLinks.astro';
+---
+<div class="w hero" id="home">
+  <div>
+    <p class="hello">{profile.hello}</p>
+    <h1>{profile.heading}</h1>
+    <p class="theme">{profile.theme}</p>
+    <div class="intro">{profile.intro.map((p) => <p set:html={bold(p)} />)}</div>
+    <ProfileLinks />
+  </div>
+  <div class="ph">
+    <div class="pic">
+      <Image src={portrait} alt="Amin Kamali" widths={[224, 300, 448, 600]} sizes="(max-width: 720px) 112px, 300px" width={600} quality={80} loading="eager" fetchpriority="high" />
+    </div>
+    <p>{profile.role}<br /><span>{profile.company}</span></p>
+  </div>
+</div>

@@ -1,0 +1,82 @@
+---
+import '../styles/global.css';
+import textFont from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
+import profile from '../content/profile.json';
+import { plain } from '../lib/text';
+
+interface Props { title?: string; noindex?: boolean }
+const { title, noindex = false } = Astro.props;
+const name = title ? `${title} | ${profile.name}` : `${profile.heading} | ${profile.theme}`;
+const nav = ['Experience', 'Research', 'Publications', 'Patents', 'Projects', 'Education', 'Blog'];
+const description = plain(profile.intro[0]);
+const page = new URL('/', Astro.site).href;
+const card = new URL('/social-card.png', Astro.site).href;
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  honorificSuffix: 'Ph.D.',
+  url: page,
+  image: card,
+  description,
+  jobTitle: profile.role,
+  worksFor: { '@type': 'Organization', name: profile.company },
+  alumniOf: [{ '@type': 'CollegeOrUniversity', name: 'University of Ottawa' }, { '@type': 'CollegeOrUniversity', name: 'Sharif University of Technology' }],
+  sameAs: profile.links.map((l) => l.url),
+};
+const home = Astro.url.pathname === '/' ? '' : '/';
+---
+<!doctype html>
+<html lang="en" data-mode="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{name}</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {noindex ? <meta name="robots" content="noindex" /> : (
+      <Fragment>
+        <link rel="canonical" href={page} />
+        <meta name="description" content={description} />
+        <meta property="og:type" content="profile" />
+        <meta property="og:title" content={name} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={page} />
+        <meta property="og:image" content={card} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={`${profile.heading}, ${profile.theme}`} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <script is:inline type="application/ld+json" set:html={JSON.stringify(person).replace(/</g, '\\u003c')} />
+      </Fragment>
+    )}
+    <link rel="preload" href={textFont} as="font" type="font/woff2" crossorigin />
+    <script is:inline>try{if(localStorage.mode==='light')document.documentElement.dataset.mode='light'}catch{}</script>
+    <noscript><style is:inline>@layer theme{.js,.top .s,#mode,#mb{display:none!important}.more[hidden]{display:block!important}.top .menu{display:flex!important}@media(max-width:1140px){.top .menu{display:none!important}}}</style></noscript>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="w">
+        <a class="me" href={`${home}#home`}>{profile.name}</a>
+        <div class="menu" id="menu">
+          <nav aria-label="Main">{nav.map((n) => <a href={`${home}#${n.toLowerCase()}`}>{n}</a>)}</nav>
+          <button id="mode" aria-label="Switch to light mode">Light</button>
+        </div>
+        <button class="s" id="open">Search <kbd>Ctrl K</kbd></button>
+        <a class="btn pri" href={profile.cv} aria-label="Download CV"><span class="lg">Download&nbsp;</span>CV</a>
+        <button id="mb" aria-expanded="false" aria-controls="menu">Menu</button>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer><div class="w"><span class="note">Copyright © {new Date().getFullYear()} {profile.name}</span></div></footer>
+    <dialog id="dlg" aria-label="Search this site">
+      <input id="find" type="text" role="combobox" aria-expanded="true" aria-controls="res" aria-autocomplete="list" aria-label="Search this site" placeholder="Search papers, projects, sections" autocomplete="off" />
+      <ul id="res" role="listbox" aria-label="Results"></ul>
+    </dialog>
+    <script>
+      import '../scripts/site';
+      import '../scripts/search';
+    </script>
+  </body>
+</html>

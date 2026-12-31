@@ -1,0 +1,36 @@
+{
+  "name": "Amin Kamali",
+  "heading": "Amin Kamali, Ph.D.",
+  "hello": "Hello, I am Amin!",
+  "theme": "Reliable ML under uncertainty",
+  "role": "Senior DS/ML Forward Deployed Engineer",
+  "company": "Tiger Analytics",
+  "intro": [
+    "I am a **machine learning engineer and researcher** who builds ML systems that stay **reliable even when their predictions are uncertain**.",
+    "I hold a **Ph.D. from the University of Ottawa** in **robust query optimization** using **probabilistic machine learning**. Over nearly ten years at **IBM**, I led **ML research for Db2 AI Optimizer**, work that led to papers at **PVLDB, ICDE** and **SIGMOD** and three granted **US patents** and one pending application.",
+    "Today I’m a **Senior DS/ML Forward Deployed Engineer** at **Tiger Analytics**, building **production recommender systems** on **Azure** and **GCP**. Before that, as **Lead Data Scientist** at **Health Canada**, I built **forecasting models, RAG pipelines** and **agentic AI tools**."
+  ],
+  "cv": "https://drive.google.com/file/d/1DncVM7Fhgyz7TJV_mortATFEEhJCly-n/view?usp=sharing",
+  "links": [
+    {
+      "label": "Google Scholar",
+      "url": "https://scholar.google.com/citations?hl=en&user=zIgkLlEAAAAJ&view_op=list_works&sortby=pubdate"
+    },
+    {
+      "label": "dblp",
+      "url": "https://dblp.org/pid/325/4240.html"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/smakamali"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/amin-kamali-phd/"
+    },
+    {
+      "label": "Medium",
+      "url": "https://medium.com/@sma.kamali"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0" xmlns:cc="http://cyber.law.harvard.edu/rss/creativeCommonsRssModule.html">
+    <channel>
+        <title><![CDATA[Stories by Amin Kamali on Medium]]></title>
+        <description><![CDATA[Stories by Amin Kamali on Medium]]></description>
+        <link>https://medium.com/@sma.kamali?source=rss-c2fd95763f2------2</link>
+        <image>
+            <url>https://cdn-images-1.medium.com/fit/c/150/150/1*gyCfL8qwbP_Eeu9u-s3UGw.jpeg</url>
+            <title>Stories by Amin Kamali on Medium</title>
+            <link>https://medium.com/@sma.kamali?source=rss-c2fd95763f2------2</link>
+        </image>
+        <generator>Medium</generator>
+        <lastBuildDate>Wed, 30 Dec 2026 22:21:00 GMT</lastBuildDate>
+        <atom:link href="https://medium.com/@sma.kamali/feed" rel="self" type="application/rss+xml"/>
+        <webMaster><![CDATA[yourfriends@medium.com]]></webMaster>
+        <atom:link href="http://medium.superfeedr.com" rel="hub"/>
+        <item>
+            <title><![CDATA[Create a Quick Yet Elegant Demo of Your Incredible AI Application]]></title>
+            <link>https://pub.towardsai.net/create-a-quick-yet-elegant-demo-of-your-incredible-ai-application-b35b23ac2051?source=rss-c2fd95763f2------2</link>
+            <guid isPermaLink="false">https://medium.com/p/b35b23ac2051</guid>
+            <category><![CDATA[gradio]]></category>
+            <category><![CDATA[ai]]></category>
+            <category><![CDATA[ui-design]]></category>
+            <category><![CDATA[ux]]></category>
+            <category><![CDATA[hugging-face]]></category>
+            <dc:creator><![CDATA[Amin Kamali]]></dc:creator>
+            <pubDate>Sun, 10 Dec 2023 20:01:52 GMT</pubDate>
+            <atom:updated>2024-07-10T01:59:02.921Z</atom:updated>
+            <content:encoded><![CDATA[<img alt="" src="https://cdn-images-1.medium.com/max/1024/1*dhsAJ5W2lRuiMBWRGlFyoA.png" /><img src="https://medium.com/_/stat?event=post.clientViewed&referrerSource=full_rss&postId=b35b23ac2051" width="1" height="1" alt="">]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[A Complete Guide for Creating an AI Assistant for Summarizing YouTube Videos — Part 2]]></title>
+            <link>https://pub.towardsai.net/a-complete-guide-for-creating-an-ai-assistant-for-summarizing-youtube-videos-part-2-a008ee18f341?source=rss-c2fd95763f2------2</link>
+            <guid isPermaLink="false">https://medium.com/p/a008ee18f341</guid>
+            <category><![CDATA[summarization]]></category>
+            <category><![CDATA[langchain]]></category>
+            <category><![CDATA[nlp]]></category>
+            <category><![CDATA[llm]]></category>
+            <category><![CDATA[quantization]]></category>
+            <dc:creator><![CDATA[Amin Kamali]]></dc:creator>
+            <pubDate>Tue, 31 Oct 2023 12:02:54 GMT</pubDate>
+            <atom:updated>2024-07-10T01:58:40.997Z</atom:updated>
+            <content:encoded><![CDATA[<img alt="" src="https://cdn-images-1.medium.com/max/1024/1*WTG5FJ1Ms207wv7hc9vQ0g.jpeg" /><img src="https://medium.com/_/stat?event=post.clientViewed&referrerSource=full_rss&postId=a008ee18f341" width="1" height="1" alt="">]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[A Complete Guide for Creating an AI Assistant for Summarizing YouTube Videos — Part 1]]></title>
+            <link>https://pub.towardsai.net/a-complete-guide-for-creating-an-ai-assistant-for-summarizing-youtube-videos-part-1-32fbadabc2cc?source=rss-c2fd95763f2------2</link>
+            <guid isPermaLink="false">https://medium.com/p/32fbadabc2cc</guid>
+            <category><![CDATA[llm]]></category>
+            <category><![CDATA[nlp]]></category>
+            <category><![CDATA[voice2content]]></category>
+            <category><![CDATA[transcription]]></category>
+            <category><![CDATA[hugging-face]]></category>
+            <dc:creator><![CDATA[Amin Kamali]]></dc:creator>
+            <pubDate>Wed, 25 Oct 2023 12:01:37 GMT</pubDate>
+            <atom:updated>2024-07-10T01:58:26.696Z</atom:updated>
+            <content:encoded><![CDATA[<img alt="" src="https://cdn-images-1.medium.com/max/1024/1*vU8ncKrrAH8wtIlKCpgD8g.png" /><img src="https://medium.com/_/stat?event=post.clientViewed&referrerSource=full_rss&postId=32fbadabc2cc" width="1" height="1" alt="">]]></content:encoded>
+        </item>
+    </channel>
+</rss>

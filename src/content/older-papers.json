@@ -1,0 +1,37 @@
+[
+  {
+    "id": "msc-1",
+    "at": 2011.79,
+    "title": "A framework for process management in service oriented virtual organizations",
+    "venue": "2011 7th International Conference on Next Generation Web Services Practices, 12–17",
+    "url": "https://doi.org/10.1109/NWeSP.2011.6088146"
+  },
+  {
+    "id": "msc-2",
+    "at": 2012.29,
+    "title": "A distributed service oriented infrastructure for business process management in Virtual Organizations",
+    "venue": "2012 25th IEEE Canadian Conference on Electrical and Computer Engineering (CCECE), 1–6",
+    "url": "https://doi.org/10.1109/CCECE.2012.6334832"
+  },
+  {
+    "id": "msc-3",
+    "at": 2012.56,
+    "title": "A Framework for Performance Measurement in Service Oriented Virtual Organizations - A Value Network Approach to Collaborative Performance Measurement",
+    "venue": "ICE-B, International Conference on e-Business (ICETE 2012), 263–271",
+    "url": "https://doi.org/10.5220/0004054702630271"
+  },
+  {
+    "id": "msc-4",
+    "at": 2013.37,
+    "title": "Service oriented virtual organizations: A service change management perspective",
+    "venue": "2013 26th IEEE Canadian Conference on Electrical and Computer Engineering (CCECE), 1–6",
+    "url": "https://doi.org/10.1109/CCECE.2013.6567834"
+  },
+  {
+    "id": "msc-5",
+    "at": 2013.5,
+    "title": "A Framework for Process and Performance Management in Service Oriented Virtual Organizations",
+    "venue": "International Journal of Computer Information Systems and Industrial Management Applications, 5, 203–215, 2013",
+    "url": "https://www.mirlabs.org/ijcisim/regular_papers_2013/Paper96.pdf"
+  }
+]

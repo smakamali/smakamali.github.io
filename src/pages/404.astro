@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page not found" noindex>
+  <div class="w" style="padding-block:96px 120px">
+    <h1>Page not found</h1>
+    <p class="sql"><b>SELECT</b> page <b>FROM</b> site <b>WHERE</b> address = here; <span>0 rows</span></p>
+    <p>This address doesn't exist, or the page has moved.</p>
+    <p style="margin-top:28px"><a class="btn pri" href="/">Go to the home page</a></p>
+  </div>
+</Base>

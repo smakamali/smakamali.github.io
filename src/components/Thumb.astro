@@ -1,0 +1,7 @@
+---
+/** Small line diagram for a paper or patent. Entries without one in thumbs.json simply show no diagram. */
+import thumbs from './thumbs.json';
+interface Props { id: string }
+const svg = (thumbs as Record<string, string>)[Astro.props.id];
+---
+{svg && <Fragment set:html={svg} />}

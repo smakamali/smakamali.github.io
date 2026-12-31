@@ -1,0 +1,65 @@
+[
+  {
+    "id": "phd",
+    "degree": "Ph.D. – Digital Transformation and Innovation",
+    "school": "**University of Ottawa (2019 – 2025)**",
+    "line": "**Thesis topic:** Robust Query Optimization using Machine Learning with Uncertainty Quantification",
+    "items": [
+      "Explored opportunities for applying **AI in data systems**",
+      "Formalized the concept of **“Robustness”** in Database Management Systems",
+      "Designed and developed an approach based on **Probabilistic Machine Learning** and **Graph Neural Networks** to predict the performance and robustness of any given query execution plan",
+      "Published multiple papers in prominent venues such as **VLDB**, **SIGMOD**, and **IEEE ICDE**",
+      "Held **talks and workshops** at various conferences",
+      "Led a team of graduate research assistants under the supervision of Prof. Verena Kantere"
+    ],
+    "courses": [],
+    "start": 2019,
+    "end": 2025
+  },
+  {
+    "id": "msc",
+    "degree": "M.Sc. – Systems Science",
+    "school": "**University of Ottawa (2011 – 2013)**",
+    "line": "**Thesis topic:** Design and Implementation of a Framework for Performance Measurement in Web-service based Virtual Organizations",
+    "items": [],
+    "courses": [
+      "Applied Probability",
+      "Economic Systems Design",
+      "Foundation of Modelling and Simulation",
+      "Systems Optimization and Management",
+      "Systems Integration",
+      "Business Process Transformation",
+      "Enterprise Resource Planning Systems",
+      "Electronic Supply Chain Management"
+    ],
+    "start": 2011,
+    "end": 2013
+  },
+  {
+    "id": "bsc",
+    "degree": "B.Sc. – Industrial Engineering",
+    "school": "**Sharif University of Technology** (2005 – 2010)",
+    "line": "**Project:** Developing a Quality Assurance Information System for a Major Food Production Company",
+    "items": [],
+    "courses": [
+      "Business Process Modeling, Improvement, and Redesign",
+      "Operations research, Optimization",
+      "Mathematical Modeling, Linear/Dynamic Programming",
+      "Project Control and Management",
+      "Resource Planning, Forecasting",
+      "Production Planning & Inventory Control",
+      "Ergonomics",
+      "Economics, Engineering Economics",
+      "Statistical Quality Control and Management",
+      "Advanced Programming",
+      "Engineering Statistics, Probability Theory and Applications",
+      "Fundamentals of Accounting",
+      "Manufacturing Processes",
+      "Fundamentals of Simulation",
+      "Management Information Systems",
+      "Systems Analysis",
+      "Principles of Marketing",
+      "Decision Theory"
+    ]
+  }
+]

@@ -1,0 +1,51 @@
+[
+  {
+    "id": "roq-postgres",
+    "name": "roq-postgres",
+    "text": "A standalone version of Roq for PostgreSQL, built to reproduce the method in the PVLDB 2025 paper and measure its training cost, overhead and plan quality.",
+    "wide": true,
+    "status": "In progress"
+  },
+  {
+    "id": "riskrag",
+    "name": "RiskRAG",
+    "text": "Testing whether simple uncertainty signals can tell questions a system can answer from questions it should decline, across SQL databases and documents.",
+    "wide": true,
+    "status": "In progress"
+  },
+  {
+    "id": "robust_plan_eval",
+    "name": "robust_plan_eval",
+    "text": "The code for Roq as presented in the paper, built as a prototype on IBM Db2.",
+    "wide": false,
+    "url": "https://github.com/smakamali/robust_plan_eval"
+  },
+  {
+    "id": "fulltextscreener",
+    "name": "FullTextScreener",
+    "text": "A retrieval-augmented generation pipeline that answers a structured questionnaire about each paper in a literature review.",
+    "wide": false,
+    "url": "https://github.com/smakamali/FullTextScreener"
+  },
+  {
+    "id": "rental_search_agent",
+    "name": "rental_search_agent",
+    "text": "A property search assistant for Canada. Describe what you want in chat, and it searches REALTOR.CA listings, adds commute times and ranks the results.",
+    "wide": false,
+    "url": "https://github.com/smakamali/rental_search_agent"
+  },
+  {
+    "id": "recommend_movies",
+    "name": "recommend_movies",
+    "text": "A movie recommender built with the GraphSAGE model and the MovieLens dataset, based on user demographics and ratings.",
+    "wide": true,
+    "url": "https://github.com/smakamali/recommend_movies"
+  },
+  {
+    "id": "recommnder_systems_guide",
+    "name": "recommnder_systems_guide",
+    "text": "A comprehensive overview of the theory and best practices of recommender systems.",
+    "wide": true,
+    "url": "https://github.com/smakamali/recommnder_systems_guide"
+  }
+]

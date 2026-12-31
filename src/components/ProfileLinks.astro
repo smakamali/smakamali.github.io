@@ -1,0 +1,13 @@
+---
+import profile from '../content/profile.json';
+/** The Email link has no address in the page source; src/scripts/site.ts adds it on first use. */
+interface Props { emailFirst?: boolean }
+const { emailFirst = false } = Astro.props;
+const order = emailFirst ? ['LinkedIn', 'GitHub', 'Google Scholar', 'dblp', 'Medium'] : ['Google Scholar', 'dblp', 'GitHub', 'LinkedIn', 'Medium'];
+const links = order.map((label) => profile.links.find((l) => l.label === label)!);
+---
+<div class="links">
+  {emailFirst && <a class="btn pri" data-mail href="#contact">Email</a>}
+  {links.map((l) => <a class="btn" href={l.url}>{l.label}</a>)}
+  {!emailFirst && <a class="btn" data-mail href="#contact">Email</a>}
+</div>

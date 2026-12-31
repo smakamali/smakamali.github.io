@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content';
+import file from '../../content/education.json';
+import { inFileOrder } from '../../lib/order';
+import { bold } from '../../lib/text';
+import Section from '../Section.astro';
+const degrees = inFileOrder(await getCollection('education'), file);
+---
+<Section id="education" title="Education" sql="SELECT degree, school FROM education ORDER BY year DESC;">
+  <div class="degs">
+    {degrees.map(({ data: d }) => (
+      <article class="deg">
+        <h3>{d.degree}</h3>
+        <p class="sch" set:html={bold(d.school)} />
+        <p set:html={bold(d.line)} />
+        {d.items.length > 0 && <ul>{d.items.map((x) => <li set:html={bold(x)} />)}</ul>}
+        {d.courses.length > 0 && <details><summary>Courses:</summary><ul>{d.courses.map((x) => <li>{x}</li>)}</ul></details>}
+      </article>
+    ))}
+  </div>
+</Section>

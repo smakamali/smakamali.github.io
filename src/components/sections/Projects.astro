@@ -1,0 +1,18 @@
+---
+import { getCollection } from 'astro:content';
+import file from '../../content/projects.json';
+import { inFileOrder } from '../../lib/order';
+import Section from '../Section.astro';
+const projects = inFileOrder(await getCollection('projects'), file);
+---
+<Section id="projects" title="Projects and code" sql="SELECT repository, status FROM projects;">
+  <div class="cards">
+    {projects.map(({ data: p }) => (
+      <article class:list={['card', { big: p.wide }]}>
+        <h3>{p.name}</h3>
+        <p>{p.text}</p>
+        {p.url ? <p><a href={p.url} aria-label={`View on GitHub: ${p.name}`}>View on GitHub</a></p> : <p class="st">{p.status}</p>}
+      </article>
+    ))}
+  </div>
+</Section>
