@@ -35,7 +35,7 @@ test('search engines and shared links get the right details', async ({ page, req
   await page.goto('/');
   const person = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);
   expect(person).toMatchObject({ '@type': 'Person', name: 'Amin Kamali', url: 'https://aminkamali.com/', jobTitle: profile.role });
-  expect(person.sameAs.map((u: string) => new URL(u).hostname)).toEqual(expect.arrayContaining(['scholar.google.com', 'dblp.org', 'github.com', 'www.linkedin.com']));
+  expect(person.sameAs).toEqual(profile.links.map((l: { url: string }) => l.url));
   expect(person.email).toBeUndefined();
   await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', 'https://aminkamali.com/');
   const meta = (p: string) => page.locator(`meta[property="${p}"], meta[name="${p}"]`).getAttribute('content');
