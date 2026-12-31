@@ -1,7 +1,7 @@
 import { esc, plain } from './text';
 
 type Role = { id: string; role: string; company: string; row?: string; start: string; end: string | null; dates: string };
-type Degree = { id: string; degree: string; school: string; start?: number; end?: number };
+type Degree = { id: string; degree: string; school: string; start?: string; end?: string };
 type Paper = { id: string; title: string; venue: string; year: number; sort: number };
 type OlderPaper = { id: string; title: string; venue: string; at: number; url: string };
 type Patent = { id: string; title: string; detail: string; date: string };
@@ -37,7 +37,7 @@ export function buildTimeline(c: Content, now: Date): Timeline {
   };
   for (const d of c.education) {
     if (!d.start || !d.end) continue;
-    add('Education', true, { key: d.id, from: d.start, to: d.end + 1 });
+    add('Education', true, { key: d.id, from: toYear(d.start, false), to: toYear(d.end, true) });
     items[d.id] = { title: plain(d.degree), detail: plain(d.school), href: '#education', cta: 'Go to Education' };
   }
   for (const r of c.experience) {

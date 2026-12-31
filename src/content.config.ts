@@ -39,8 +39,8 @@ export const collections = {
     loader: from('education'),
     schema: z.object({
       degree: z.string(), school: z.string(), line: z.string(), items: z.array(z.string()), courses: z.array(z.string()),
-      /** first and last year; leave both out to keep the degree off the timeline */
-      start: z.number().int().optional(), end: z.number().int().optional(),
+      /** first and last month; leave both out to keep the degree off the timeline */
+      start: month.optional(), end: month.optional(),
     }),
   }),
   projects: defineCollection({
